@@ -2391,7 +2391,7 @@ class TestComplexUncertainRealMath(unittest.TestCase):
         #   0.0
         #   9.094947017729282e-13
         #   0.0
-        tol = 1e-12 if (sys.version_info[:2] == (3, 13) and sys.platform == "darwin") else 1e-13
+        tol = 1e-12 if (sys.version_info[:2] == (3, 13) and sys.platform == "darwin") else TOL
         self.assertTrue( equivalent_sequence( u_component(y,x1), (dy_dx.real,0,dy_dx.imag,0), tol=tol ) )
 
 #-----------------------------------------------------
