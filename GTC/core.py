@@ -901,7 +901,7 @@ def sqrt(x):
             >>> sqrt(ureal(0,1))
             Traceback (most recent call last):
             ...
-            ZeroDivisionError: float division by zero
+            ZeroDivisionError: ...division by zero
 
         More generally, uncertainty in :math:`\\sqrt{x}` becomes
         large when :math:`x` is close to zero. 
@@ -991,7 +991,7 @@ def asin(x):
             >>> asin(ureal(1, 1))
             Traceback (most recent call last):
             ...
-            ZeroDivisionError: float division by zero
+            ZeroDivisionError: ...division by zero
 
         More generally, uncertainty in the inverse sine function becomes
         large when :math:`x` is close to unity. 
@@ -1028,7 +1028,7 @@ def acos(x):
             >>> acos(ureal(1, 1))
             Traceback (most recent call last):
             ...
-            ZeroDivisionError: float division by zero
+            ZeroDivisionError: ...division by zero
 
         More generally, uncertainty in the inverse cosine function becomes
         large when :math:`x` is close to unity. 
