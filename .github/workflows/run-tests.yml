@@ -39,17 +39,18 @@ jobs:
         run: python -m pytest
 
   test-legacy-Windows:
-    name: Test legacy Python
-    runs-on: windows-latest
+    name: Test
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         python-version: ["2.7", "3.5", "3.6", "3.7"]
+        os: [windows-latest]
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install PyManager
-        run: winget install 9NQ7512CXL7T
+        run: winget install 9NQ7512CXL7T --silent --accept-package-agreements --accept-source-agreements
       - name: Install Python ${{ matrix.python-version }}
         run: pymanager install ${{ matrix.python-version }}
       - name: Upgrade pip
