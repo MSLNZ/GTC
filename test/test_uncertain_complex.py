@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 import re
 import unittest
 import numbers
@@ -1955,43 +1956,59 @@ class TestComplexAcosh(unittest.TestCase):
 
     def test_native_nominal_and_signed_sensitivity(self):
         for z in self.points:
-            with self.subTest(z=z):
-                source = ucomplex(z, (self.U, self.U))
-                result = acosh(source)
-                self.assertLess(abs(result.x - cmath.acosh(z)), 1e-12)
-                self.assert_sensitivity(result, source, self._reference_derivative(z))
+            # self.subTest was added in Python 3.4.
+            # Using self.subTest will keep iterating through all z values even if one of the
+            # values fails the test. Afterwards, a summary of all z values that failed the test
+            # is reported. Not using self.subTest will fail the test at the first z value that fails.
+            # with self.subTest(z=z):
+            source = ucomplex(z, (self.U, self.U))
+            result = acosh(source)
+            self.assertLess(abs(result.x - cmath.acosh(z)), 1e-12)
+            self.assert_sensitivity(result, source, self._reference_derivative(z))
 
     def test_native_shared_source_sum_uncertainty(self):
         for z in self.points:
-            with self.subTest(z=z):
-                source = ucomplex(z, (self.U, self.U))
-                result = acosh(source) + source
-                expected = self.U * abs(1 + self._reference_derivative(z))
-                actual = uncertainty(result)
-                equivalent(actual.real, expected)
-                equivalent(actual.imag, expected)
+            # self.subTest was added in Python 3.4.
+            # Using self.subTest will keep iterating through all z values even if one of the
+            # values fails the test. Afterwards, a summary of all z values that failed the test
+            # is reported. Not using self.subTest will fail the test at the first z value that fails.
+            # with self.subTest(z=z):
+            source = ucomplex(z, (self.U, self.U))
+            result = acosh(source) + source
+            expected = self.U * abs(1 + self._reference_derivative(z))
+            actual = uncertainty(result)
+            equivalent(actual.real, expected)
+            equivalent(actual.imag, expected)
 
     def test_reference_derivative_matches_finite_difference(self):
         # sanity check 
         h = 1e-6
         for z in self.points:
-            with self.subTest(z=z):
-                numerical = (cmath.acosh(z + h) - cmath.acosh(z - h)) / (2 * h)
-                self.assertLess(abs(numerical - self._reference_derivative(z)), 2e-9)
+            # self.subTest was added in Python 3.4.
+            # Using self.subTest will keep iterating through all z values even if one of the
+            # values fails the test. Afterwards, a summary of all z values that failed the test
+            # is reported. Not using self.subTest will fail the test at the first z value that fails.
+            # with self.subTest(z=z):
+            numerical = (cmath.acosh(z + h) - cmath.acosh(z - h)) / (2 * h)
+            self.assertLess(abs(numerical - self._reference_derivative(z)), 2e-9)
 
     def test_acosh_identity_cross_check(self):
         # acosh(z) = log(z + sqrt(z-1)*sqrt(z+1)) built from other GTC functions
         for z in self.points:
-            with self.subTest(z=z):
-                derivative = self._reference_derivative(z)
-                source = ucomplex(z, (self.U, self.U))
-                result = log(source + sqrt(source - 1) * sqrt(source + 1))
-                self.assertLess(abs(result.x - cmath.acosh(z)), 1e-12)
-                self.assert_sensitivity(result, source, derivative)
-                actual = uncertainty(result + source)
-                expected = self.U * abs(1 + derivative)
-                equivalent(actual.real, expected)
-                equivalent(actual.imag, expected)
+            # self.subTest was added in Python 3.4.
+            # Using self.subTest will keep iterating through all z values even if one of the
+            # values fails the test. Afterwards, a summary of all z values that failed the test
+            # is reported. Not using self.subTest will fail the test at the first z value that fails.
+            # with self.subTest(z=z):
+            derivative = self._reference_derivative(z)
+            source = ucomplex(z, (self.U, self.U))
+            result = log(source + sqrt(source - 1) * sqrt(source + 1))
+            self.assertLess(abs(result.x - cmath.acosh(z)), 1e-12)
+            self.assert_sensitivity(result, source, derivative)
+            actual = uncertainty(result + source)
+            expected = self.U * abs(1 + derivative)
+            equivalent(actual.real, expected)
+            equivalent(actual.imag, expected)
                 
 #-----------------------------------------------------
 class TestMultipleUNsWithComplexConstants(unittest.TestCase):
@@ -2447,7 +2464,17 @@ class TestComplexUncertainRealMath(unittest.TestCase):
         y = z ** x1
         yv = value(y)
         dy_dx = yv * cmath.log(z) * ux1 if z != 0 else 0
-        self.assertTrue( equivalent_sequence( u_component(y,x1), (dy_dx.real,0,dy_dx.imag,0) ) )
+
+        # The combination of Python 3.13 on macOS required the tolerance to be increased.
+        # The output of `equivalent_sequence` when this assertTrue failed was:
+        #   Tolerance = 1E-13
+        #   Differences:
+        #   0.0
+        #   0.0
+        #   9.094947017729282e-13
+        #   0.0
+        tol = 1e-12 if (sys.version_info[:2] == (3, 13) and sys.platform == "darwin") else TOL
+        self.assertTrue( equivalent_sequence( u_component(y,x1), (dy_dx.real,0,dy_dx.imag,0), tol=tol ) )
 
 #-----------------------------------------------------
 class TestGetSetCorrelation(unittest.TestCase):

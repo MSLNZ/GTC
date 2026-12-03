@@ -115,7 +115,7 @@ if sys.version_info[:2] < (3, 8):
 #----------------------------------------------------------------------------
 version = "1.5.1"
 
-copyright = """Copyright (c) 2024, \
+copyright = """Copyright (c) 2026, \
 Measurement Standards Laboratory of New Zealand"""
 
 from .core import *
