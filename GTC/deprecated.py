@@ -232,6 +232,8 @@ def _prepare_warning(wrapped,
             message,
             docstring_line_width=docstring_line_width,
         )
+    else:
+        wrapped.__doc__ = inspect.cleandoc(wrapped.__doc__ or "")
 
     if _running_tests and (
             remove_in and

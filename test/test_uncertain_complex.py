@@ -2382,7 +2382,17 @@ class TestComplexUncertainRealMath(unittest.TestCase):
         y = z ** x1
         yv = value(y)
         dy_dx = yv * cmath.log(z) * ux1 if z != 0 else 0
-        self.assertTrue( equivalent_sequence( u_component(y,x1), (dy_dx.real,0,dy_dx.imag,0) ) )
+
+        # The combination of Python 3.13 on macOS required the tolerance to be increased.
+        # The output of `equivalent_sequence` when this assertTrue failed was:
+        #   Tolerance = 1E-13
+        #   Differences:
+        #   0.0
+        #   0.0
+        #   9.094947017729282e-13
+        #   0.0
+        tol = 1e-12 if (sys.version_info[:2] == (3, 13) and sys.platform == "darwin") else TOL
+        self.assertTrue( equivalent_sequence( u_component(y,x1), (dy_dx.real,0,dy_dx.imag,0), tol=tol ) )
 
 #-----------------------------------------------------
 class TestGetSetCorrelation(unittest.TestCase):
