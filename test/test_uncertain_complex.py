@@ -1417,7 +1417,7 @@ class ComplexFunctionTest(unittest.TestCase):
 
         # acosh -----------------------------------------------      
         equivalent_complex(value(c),cmath.acosh(v),TOL)
-        den = cmath.sqrt((v - 1) * (v + 1))
+        den = (cmath.sqrt(v - 1) * cmath.sqrt(v + 1))
         equivalent_sequence(
             u_component(c,x),
             array_to_sequence( numpy.matmul(number_to_matrix(1.0/den), mat )),
@@ -1427,7 +1427,7 @@ class ComplexFunctionTest(unittest.TestCase):
         # intermediate
         v3 = value(self.un3)
         s3 = acosh(self.un3)
-        den = cmath.sqrt((v3 - 1) * (v3 + 1))
+        den = (cmath.sqrt(v3 - 1) * cmath.sqrt(v3 + 1))
         mat3,r = to_std_uncertainty( uncertainty(self.un3) )
         equivalent_sequence(
             u_component(s3,self.un3),
@@ -1931,7 +1931,68 @@ class ComplexFunctionTest(unittest.TestCase):
             array_to_sequence( numpy.matmul(number_to_matrix(dp_dy), maty )),
             TOL)
 
+#-----------------------------------------------------
+class TestComplexAcosh(unittest.TestCase):
+    """Regression tests for GTC issue #52.
 
+    The sign of d/dz acosh(z) was wrong for Re(z) < 0. Shared-source
+    combinations such as acosh(x) + x expose the error.
+    
+    This class was adapted from the script attached to the issue
+    reported by Prof. Dr. Hans Georg Krauthäuser.
+    """
+    points = (-0.5 + 0.25j, -0.5 - 0.25j, 0.5 + 0.25j, 0.5 - 0.25j)
+    U = 0.01
+
+    def _reference_derivative(self,z):
+        return 1 / (cmath.sqrt(z - 1) * cmath.sqrt(z + 1))
+    
+    def assert_sensitivity(self, result, source, derivative):
+        actual = rp.sensitivity(result, source)
+        expected = (derivative.real, -derivative.imag, derivative.imag, derivative.real)
+        for observed, target in zip(actual, expected):
+            equivalent(observed, target)
+
+    def test_native_nominal_and_signed_sensitivity(self):
+        for z in self.points:
+            with self.subTest(z=z):
+                source = ucomplex(z, (self.U, self.U))
+                result = acosh(source)
+                self.assertLess(abs(result.x - cmath.acosh(z)), 1e-12)
+                self.assert_sensitivity(result, source, self._reference_derivative(z))
+
+    def test_native_shared_source_sum_uncertainty(self):
+        for z in self.points:
+            with self.subTest(z=z):
+                source = ucomplex(z, (self.U, self.U))
+                result = acosh(source) + source
+                expected = self.U * abs(1 + self._reference_derivative(z))
+                actual = uncertainty(result)
+                equivalent(actual.real, expected)
+                equivalent(actual.imag, expected)
+
+    def test_reference_derivative_matches_finite_difference(self):
+        # sanity check 
+        h = 1e-6
+        for z in self.points:
+            with self.subTest(z=z):
+                numerical = (cmath.acosh(z + h) - cmath.acosh(z - h)) / (2 * h)
+                self.assertLess(abs(numerical - self._reference_derivative(z)), 2e-9)
+
+    def test_acosh_identity_cross_check(self):
+        # acosh(z) = log(z + sqrt(z-1)*sqrt(z+1)) built from other GTC functions
+        for z in self.points:
+            with self.subTest(z=z):
+                derivative = self._reference_derivative(z)
+                source = ucomplex(z, (self.U, self.U))
+                result = log(source + sqrt(source - 1) * sqrt(source + 1))
+                self.assertLess(abs(result.x - cmath.acosh(z)), 1e-12)
+                self.assert_sensitivity(result, source, derivative)
+                actual = uncertainty(result + source)
+                expected = self.U * abs(1 + derivative)
+                equivalent(actual.real, expected)
+                equivalent(actual.imag, expected)
+                
 #-----------------------------------------------------
 class TestMultipleUNsWithComplexConstants(unittest.TestCase):
     """
