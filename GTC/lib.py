@@ -3682,7 +3682,7 @@ class UncertainComplex(object):
         """
         x = complex(self.x)
         z = cmath.acosh(x)
-        dz_dx = z_to_seq( 1./cmath.sqrt((x-1)*(x+1)) )
+        dz_dx = z_to_seq( 1./(cmath.sqrt(x-1)*cmath.sqrt(x+1)) )
         return _univariate_uc(
             self,
             z,
