@@ -50,7 +50,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install PyManager
-        run: winget install 9NQ7512CXL7T --silent --accept-package-agreements --accept-source-agreements
+        run: |
+          winget install 9NQ7512CXL7T --silent --accept-package-agreements --accept-source-agreements
+          echo "$env:LOCALAPPDATA\Python\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
       - name: Install Python ${{ matrix.python-version }}
         run: pymanager install ${{ matrix.python-version }}
       - name: Upgrade pip
