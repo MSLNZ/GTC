@@ -8,7 +8,8 @@ Archival copies of GTC
 In addition to the github repository, each release of GTC is archived automatically in Zenodo. The most recent release is always  at (https://doi.org/10.5281/zenodo.3982925) and previous releases can be accessed from that point. Archived releases are a snapshot of project files belonging to a release without additional information about version history.
 
 Version 1.5.2 (2026-12-??)
-    * Fixed the sign of the sensitivity of acosh for complex arguments with negative real part (Issue #52)
+==========================
+    * Fixed the sign of the sensitivity of acosh for complex arguments with negative real part (`Issue #52 <https://github.com/MSLNZ/GTC/issues/52>`_)
     
 Version 1.5.1 (2024-06-24)
 ==========================
