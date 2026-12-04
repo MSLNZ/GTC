@@ -13,6 +13,10 @@ Version 2.0.0 (in development)
     * :func:`~linear_algebra.solve` is now an alias to :func:`~linear_algebra.solve_lu`
     * Added :mod:`type_a_linear_models` and :mod:`type_b_linear_models`
 
+Version 1.5.2 (2026-12-04)
+==========================
+    * Fixed the sign of the sensitivity of acosh for complex arguments with negative real part (`Issue #52 <https://github.com/MSLNZ/GTC/issues/52>`_)
+
 Version 1.5.1 (2024-06-24)
 ==========================
 
