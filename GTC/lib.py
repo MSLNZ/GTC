@@ -3945,7 +3945,7 @@ def _bivariate_uc_ur(
     
     Returns
     -------
-    Uncert:class:`UncertainComplex`ainComplex
+    :class:`UncertainComplex`
             
     """
     lhs_r = lhs.real
