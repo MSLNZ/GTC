@@ -3658,7 +3658,9 @@ class UncertainComplex:
         """
         x = complex(self.x)
         z = cmath.acosh(x)
-        dz_dx = z_to_seq( 1./cmath.sqrt((x-1)*(x+1)) )
+        # The product of square roots is required: sqrt((x-1)*(x+1)) has the
+        # wrong sign for Re(x) < 0 on the principal branch (GTC issue #52).
+        dz_dx = z_to_seq( 1./(cmath.sqrt(x-1)*cmath.sqrt(x+1)) )
         return _univariate_uc(
             self,
             z,
