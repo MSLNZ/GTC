@@ -83,8 +83,7 @@ def complex_to_seq(z):
         >>> function.complex_to_seq(z)
         (1.0, -2.0, 2.0, 1.0)
         
-        >>> m = numpy.array( function.complex_to_seq(z) )
-        >>> m.shape = (2,2)
+        >>> m = numpy.array( function.complex_to_seq(z) ).reshape(2,2)
         >>> print( m )
         [[ 1. -2.]
          [ 2.  1.]]
@@ -97,10 +96,8 @@ def complex_to_seq(z):
         **Example**::
         
             >>> z = 1 + 2j
-            >>> m1 = numpy.array( function.complex_to_seq(z) )
-            >>> m1.shape = (2,2)
-            >>> m2 = numpy.array( function.complex_to_seq( z.conjugate() ) )
-            >>> m2.shape = (2,2)
+            >>> m1 = numpy.array( function.complex_to_seq(z) ).reshape(2,2)
+            >>> m2 = numpy.array( function.complex_to_seq( z.conjugate() ) ).reshape(2,2)
             >>> print( numpy.matmul(m1,m2) )
             [[5. 0.]
              [0.  5.]]
@@ -129,8 +126,7 @@ def seq_to_complex(seq):
         >>> z = function.seq_to_complex( seq )
         >>> z 
         (1+2j)
-        >>> a = numpy.array((1,-2,2,1))
-        >>> a.shape = 2,2
+        >>> a = numpy.array((1,-2,2,1)).reshape(2,2)
         >>> a
         array([[ 1, -2],
                [ 2,  1]])

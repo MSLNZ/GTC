@@ -568,9 +568,8 @@ class TestSVDOLS(unittest.TestCase):
                 7.710529e-08 2.483989e-07 8.002303e-07 2.577985e-06 8.305119e-06 2.675539e-05 8.619393e-05 2.776784e-04 8.945559e-04 2.881860e-03 9.284069e-03 2.990913e-02 9.635387e-02 3.104092e-01 1.000000e+00 3.104092e-01
                 2.393419e-08 7.710529e-08 2.483989e-07 8.002303e-07 2.577985e-06 8.305119e-06 2.675539e-05 8.619393e-05 2.776784e-04 8.945559e-04 2.881860e-03 9.284069e-03 2.990913e-02 9.635387e-02 3.104092e-01 1.000000e+00""".strip().split()
 
-        V = numpy.array(strings, dtype=float)
-        V.shape = 16,16 
-        
+        V = numpy.array(strings, dtype=float).reshape(16,16)
+
         # The reference used a covariance matrix with terms proportional to
         # the actual values (diagonals are unity). The residuals without taking account
         # of the covariance structure were used to estimate the sample variance.

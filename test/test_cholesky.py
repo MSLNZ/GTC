@@ -66,9 +66,8 @@ class TestCholeskyFloat(unittest.TestCase):
                 0.1983673 0.4762505 2.346026
             """.strip().split(),
             dtype=float
-        )
-        k_R.shape = 3,3 
-        
+        ).reshape(3,3)
+
         L = chol.cholesky_decomp(a)
 
         for i,j in zip( k_R.flat, L.flat):
@@ -97,9 +96,8 @@ class TestCholeskyFloat(unittest.TestCase):
                 15   14   13   12   11   10    9    8    7     6     5     4     3     2     1     0
             """.strip().split(),
             dtype=float
-        )
-        V.shape = 16,16 
-        
+        ).reshape(16,16)
+
         rho = 0.3104092
         for i in range(16):
             for j in range(16):
@@ -133,9 +131,8 @@ class TestCholeskyFloat(unittest.TestCase):
             2.393419e-08 7.710529e-08 2.483989e-07 8.002303e-07 2.577985e-06 8.305119e-06 2.675539e-05 8.619393e-05 2.776784e-04 8.945559e-04 2.881860e-03 9.284069e-03 2.990913e-02 9.635387e-02 3.104092e-01 1.000000e+00
             """.strip().split(),
             dtype=float
-        )
-        V_R.shape = 16,16 
-        
+        ).reshape(16,16)
+
         for i in range(16):
             for j in range(16):
                 self.assertTrue( equivalent(V[i,j],V_R[i,j],tol=1E-8) )
@@ -169,8 +166,7 @@ class TestCholeskyFloat(unittest.TestCase):
                 0 0.0000000 0.00000000 0.00000000 0.000000000 0.000000000 0.0000000000 0.0000000000 0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00 9.506030e-01
             """.strip().split(),
             dtype=float 
-        )
-        l_R.shape = 16,16 
+        ).reshape(16,16)
 
         # Check that we recover the original matrix 
         # M = t(L) 
@@ -196,9 +192,8 @@ class TestCholeskyFloat(unittest.TestCase):
                 0.002881860 0.009284069 0.02990913 0.09635387 0.310409200 1.000000000
             """.strip().split(),
             dtype=float
-        )
-        V.shape = 6,6 
-        
+        ).reshape(6,6)
+
         L = chol.cholesky_decomp(V)
 
         # Check that we recover the original matrix 
@@ -217,8 +212,7 @@ class TestCholeskyFloat(unittest.TestCase):
                 0.002881860 0.008825464 0.02843171 0.09159428 0.2950759 0.950603
             """.strip().split(),
             dtype=float 
-        )
-        l_R.shape = 6,6 
+        ).reshape(6,6)
 
         # Check that we recover the original matrix 
         A = numpy.matmul(l_R,l_R.T) 
@@ -242,9 +236,8 @@ class TestCholeskyFloat(unittest.TestCase):
                 -1.102387e-19 -4.409549e-19  7.299465e-18  0.0000000 -0.3265392 1.051964                
             """.strip().split(),
             dtype=float 
-        )
-        l_inv_R.shape = 6,6 
- 
+        ).reshape(6,6)
+
         for i,j in zip( l_inv_R.flat, L_inv.flat):
             self.assertTrue( equivalent(i,j,tol=1E-6) )
 
@@ -265,9 +258,8 @@ class TestCholeskyFloat(unittest.TestCase):
                 2.675539e-05 8.619393e-05 0.0002776784 0.0008945559 0.002881860 0.009284069 0.0299091282 0.0963538714 3.104092e-01 1.000000e+00
             """.strip().split(),
             dtype=float
-        )
-        V.shape = 10,10 
-        
+        ).reshape(10,10)
+
         L = chol.cholesky_decomp(V)
 
         # Check that we recover the original matrix 
@@ -290,8 +282,7 @@ class TestCholeskyFloat(unittest.TestCase):
                 2.675539e-05 8.193621e-05 0.0002639619 0.0008503676 0.002739505 0.008825464 0.02843171 0.09159428 0.2950759 0.950603                
             """.strip().split(),
             dtype=float 
-        )
-        l_R.shape = 10,10
+        ).reshape(10,10)
 
         # Check that we recover the original matrix 
         A = numpy.matmul(l_R,l_R.T) 
@@ -319,9 +310,8 @@ class TestCholeskyFloat(unittest.TestCase):
                 2.702952e-21 -3.540346e-20  7.843777e-21  4.837763e-19 -1.022672e-18 -4.409549e-19  7.299465e-18  0.0000000 -0.3265392 1.051964
             """.strip().split(),
             dtype=float 
-        )
-        l_inv_R.shape = 10,10 
- 
+        ).reshape(10,10)
+
         for i,j in zip( l_inv_R.flat, L_inv.flat):
             self.assertTrue( equivalent(i,j,tol=1E-6) )
 
@@ -348,9 +338,8 @@ class TestCholeskyFloat(unittest.TestCase):
                 2.393419e-08 7.710529e-08 2.483989e-07 8.002303e-07 2.577985e-06 8.305119e-06 2.675539e-05 8.619393e-05 2.776784e-04 8.945559e-04 2.881860e-03 9.284069e-03 2.990913e-02 9.635387e-02 3.104092e-01 1.000000e+00            
             """.strip().split(),
             dtype=float
-        )
-        V.shape = 16,16 
-        
+        ).reshape(16,16)
+
         L = chol.cholesky_decomp(V)
 
         # Check that we recover the original matrix 
@@ -379,8 +368,7 @@ class TestCholeskyFloat(unittest.TestCase):
                 2.393419e-08 7.329652e-08 2.361287e-07 7.607014e-07 2.450641e-06 7.894871e-06 2.543375e-05 8.193621e-05 0.0002639619 0.0008503676 0.002739505 0.008825464 0.02843171 0.09159428 0.2950759 0.950603
             """.strip().split(),
             dtype=float 
-        )
-        l_R.shape = 16,16
+        ).reshape(16,16)
 
         # Check that we recover the original matrix 
         A = numpy.matmul(l_R,l_R.T) 
@@ -414,9 +402,8 @@ class TestCholeskyFloat(unittest.TestCase):
                 6.120258e-24 -3.364219e-24  2.111681e-23 -1.652085e-22  8.910480e-22 -2.212716e-21  7.128384e-21 -3.540346e-20  7.843777e-21  4.837763e-19 -1.022672e-18 -4.409549e-19  7.299465e-18  0.0000000 -0.3265392 1.051964                
             """.strip().split(),
             dtype=float 
-        )
-        l_inv_R.shape = 16,16
- 
+        ).reshape(16,16)
+
         for i,j in zip( l_inv_R.flat, L_inv.flat):
             self.assertTrue( equivalent(i,j,tol=1E-6) ) 
 #-----------------------------------------------------
