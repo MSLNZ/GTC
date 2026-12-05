@@ -5,7 +5,7 @@ import numpy
 from GTC import *
 from GTC.LU import *
 
-from testing_tools import *
+from test.testing_tools import *
 
 TOL = 1E-13
 DIGITS = 13

@@ -15,7 +15,7 @@ from GTC.lib import (
     _is_uncertain_complex_constant
 )
 
-from testing_tools import *
+from test.testing_tools import *
 
 TOL = 1E-13 
 LOG10_E = cmath.log10(cmath.e)

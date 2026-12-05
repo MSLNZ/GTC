@@ -7,7 +7,7 @@ from GTC import context
 from GTC import persistence
 from GTC.vector import is_ordered
 
-from testing_tools import *
+from test.testing_tools import *
 
 TOL = 1E-13 
 

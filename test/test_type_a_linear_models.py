@@ -14,7 +14,7 @@ from GTC import *
 from GTC import cholesky
 from GTC.lib import _is_constant
 
-from testing_tools import * 
+from test.testing_tools import *
 
 #----------------------------------------------------------------------------
 class TestSVDWLS(unittest.TestCase):

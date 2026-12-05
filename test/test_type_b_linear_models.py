@@ -13,7 +13,7 @@ DIGITS = 13
 
 from GTC import *
 
-from testing_tools import *
+from test.testing_tools import *
 
 #----------------------------------------------------------------------------
 class TestSVDWLS(unittest.TestCase):
@@ -490,7 +490,7 @@ class TestUncertainNumberSVDOLS(unittest.TestCase):
         equivalent( value(a) ,0.0,TOL)
         equivalent( value(b) ,1.0,TOL)
 
-        from test_fitting import simple_sigma_abr   
+        from test.test_fitting import simple_sigma_abr
         sig_a, sig_b, r = simple_sigma_abr(
             [value(x_i) for x_i in x],
             [value(y_i) for y_i in y],

@@ -14,7 +14,7 @@ from GTC import SVD
 
 from GTC import cholesky
 
-from testing_tools import *
+from test.testing_tools import *
 
 #----------------------------------------------------------------------------
 # Note, this test suite exercises the NR SVD implementation using floats.
