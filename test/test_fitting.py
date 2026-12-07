@@ -363,6 +363,7 @@ class TestLineFitWeighted(unittest.TestCase):
         self.assertEqual( x0.df,inf )
         self.assertEqual( x0.label,'x_label' )
 
+    @unittest.skipIf(sys.version_info[:2] < (3, 10), reason="requires Python 3.10+ for odrpack")
     def test_iso28037_ODR(self):
         """ ISO/TS 28037:2010, p 21
         

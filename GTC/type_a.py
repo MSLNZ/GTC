@@ -68,14 +68,14 @@ Module contents
 import sys
 import math
 import numbers
+from functools import reduce
 
 import numpy as np
 
-from scipy.odr import ODR as spODR
-from scipy.odr import Model as spModel
-from scipy.odr import RealData as spRealData
-
-from functools import reduce
+try:
+    import odrpack
+except ImportError:
+    odrpack = None
 
 from GTC import (
     inf,
@@ -943,7 +943,7 @@ def line_fit_wtls(x,y,u_x,u_y,a0_b0=None,r_xy=None,dof=None,label=None):
  
 #--------------------------------------------------------------------
 #
-def _ols(x,y):
+def _ols(x,y,N):
     """
     A utility function that evaluates the OLS line fit
     """
@@ -960,7 +960,7 @@ def _ols(x,y):
     
     return a,b
 
-def line_fit_odr(x,y,u_x,u_y,a0_b0=[0.,1.],dof=None,label=None):
+def line_fit_odr(x,y,u_x,u_y,a0_b0=None,dof=None,label=None):
     """Return an orthogonal distance regression straight-line fit 
     
     :arg x:     sequence of stimulus data (independent-variable)
@@ -974,15 +974,19 @@ def line_fit_odr(x,y,u_x,u_y,a0_b0=[0.,1.],dof=None,label=None):
     :rtype:     :class:`.LineFitODR`
 
     The optional argument ``a0_b0`` provides initial estimates for fitting.
-    If it is not supplied and ordinary least-squares estimate is evaluated.
+    If it is not supplied, an ordinary least-squares estimate is evaluated.
     
     By default, the degrees of freedom are infinite, 
     because weighting is provided for the stimulus data
     and the response data, suggesting that the amounts of variability are known.  
     However, the optional argument ``dof`` can be used to adjust the number of 
     degrees of freedom attributed to regression results. 
-    
+
+    .. testsetup::
+        >>> skip_if_odrpack_not_installable()
+
     **Example**::
+
         >>> x = [1.2, 1.9, 2.9, 4.0, 4.7, 5.9]
         >>> u_x = [0.2, 0.2, 0.2, 0.2, 0.2, 0.2]
         >>> y = [3.4, 4.4, 7.2, 8.5, 10.8, 13.5]
@@ -996,10 +1000,17 @@ def line_fit_odr(x,y,u_x,u_y,a0_b0=[0.,1.],dof=None,label=None):
     
         The values of elements in sequences ``x`` or ``y`` are used.
         If elements are uncertain numbers, the uncertainties are ignored.
+        This function requires `odrpack <https://pypi.org/project/odrpack/>`_
+        to be installed.
 
     .. versionadded:: 2.0    
 
     """
+    if odrpack is None:
+        raise RuntimeError(
+            "line_fit_odr requires odrpack. Install it using 'pip install odrpack'"
+        )
+
     N = len(x)
     if dof is None:
         df = inf 
@@ -1024,15 +1035,15 @@ def line_fit_odr(x,y,u_x,u_y,a0_b0=[0.,1.],dof=None,label=None):
     y = np.array([value(y_i) for y_i in y])
     sx=np.array(u_x)
     sy=np.array(u_y)
-    
-    data = spRealData(x,y,sx,sy)
 
-    result = spODR(
-        data, 
-        spModel(lambda p,x: p[0] + x * p[1]), 
-        beta0=_ols(x,y) if a0_b0 is None else a0_b0
-    ).run()
-
+    result = odrpack.odr_fit(
+        lambda x,p: p[0] + x * p[1],
+        xdata=x,
+        ydata=y,
+        beta0=_ols(x,y,N) if a0_b0 is None else a0_b0,
+        weight_x=1.0/(sx*sx),
+        weight_y=1.0/(sy*sy),
+    )
 
     x_ab = result.beta
     ssr = result.sum_square
