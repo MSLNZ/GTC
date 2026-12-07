@@ -34,7 +34,11 @@ jobs:
       - name: Install lxml from source (macOS, Python 3.8)
         if: ${{ matrix.os == 'macos-latest' && matrix.python-version == '3.8' }}
         run: python -m pip install --no-binary lxml "lxml<6.2.0"
-      - name: Install GTC (with test dependencies)
+      - name: Install GTC (with test dependencies, Python 3.8)
+        if: ${{ matrix.python-version == '3.8' }}
+        run: python -m pip install --upgrade --prefer-binary jsonschema lxml pytest pytest-cov --editable .
+      - name: Install GTC (with test dependencies, Python 3.9+)
+        if: ${{ matrix.python-version != '3.8' }}
         run: python -m pip install --group test --upgrade --prefer-binary --editable .
       - name: Run tests
         run: python -m pytest
