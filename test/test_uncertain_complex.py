@@ -15,7 +15,7 @@ from GTC.lib import (
     _is_uncertain_complex_constant
 )
 
-from testing_tools import *
+from test.testing_tools import *
 
 TOL = 1E-13 
 LOG10_E = cmath.log10(cmath.e)
@@ -61,8 +61,7 @@ def to_std_uncertainty(x):
         x0,x1 = x
         return ( numpy.asarray( [[x0,0.],[0.,x1]] ), 0.0 )
     elif ( d == 4 ):       
-        tmp = numpy.asarray( x, float )
-        tmp.shape = ( 2, 2 )
+        tmp = numpy.asarray( x, float ).reshape(2,2)
         assert is_positive_definite( tmp ), f"not +ve definite: '{tmp}'"
         
         u1 = math.sqrt(tmp[0,0])
@@ -1876,9 +1875,8 @@ class ComplexFunctionTest(unittest.TestCase):
         vx = -1.8
         vy = 0.5
         uy = 4.1
-        maty = numpy.array( (uy,0,0,0) )
-        maty.shape = (2,2)
-        
+        maty = numpy.array( (uy,0,0,0) ).reshape(2,2)
+
         x = vx
         y = ureal( vy,uy )
 
@@ -1904,10 +1902,8 @@ class ComplexFunctionTest(unittest.TestCase):
         ux = 4.1
         uy = 0.4
         
-        matx = numpy.array( (ux,0,0,0) )
-        matx.shape = (2,2)
-        maty = numpy.array( (uy,0,0,0) )
-        maty.shape = (2,2)
+        matx = numpy.array( (ux,0,0,0) ).reshape(2,2)
+        maty = numpy.array( (uy,0,0,0) ).reshape(2,2)
 
         x = ureal(vx, ux )
         y = ureal(vy, uy )

@@ -9,7 +9,7 @@ from lxml import etree
 from GTC import *
 from GTC import context
 from GTC.context import Context
-from testing_tools import *
+from test.testing_tools import *
 
 schema_file = r'../GTC/schema/gtc_v_1_5_0.xsd'
 _file = os.path.join(os.path.dirname(__file__), schema_file)

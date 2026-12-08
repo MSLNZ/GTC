@@ -1,0 +1,97 @@
+[project]
+name = "GTC"
+dynamic = ["version"]
+description = "The GUM Tree Calculator for Python"
+license = {file = "LICENSE"}
+authors =[
+    {name = "Measurement Standards Laboratory of New Zealand", email = "info@measurement.govt.nz"},
+]
+requires-python = ">=3.8"
+readme = "README.rst"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Software Development",
+]
+dependencies = [
+    "numpy",
+    "scipy",
+]
+
+[dependency-groups]
+doc = [
+    "sphinx>=7.1.2",
+    "sphinx-rtd-theme>=3.1.0",
+]
+test = [
+    "jsonschema>=4.23.0",
+    "lxml>=6.2.1",
+    "odrpack>=0.7.1 ; python_full_version >= '3.10'",
+    "pytest>=8.3.5",
+    "pytest-cov>=5.0.0",
+]
+dev = [
+    {include-group = "doc"},
+    {include-group = "test"},
+]
+
+[project.urls]
+Changes = "https://gtc.readthedocs.io/en/stable/changelog.html"
+Documentation = "https://gtc.readthedocs.io/en/stable/index.html"
+Homepage = "https://gtc.readthedocs.io/en/stable/index.html"
+Source = "https://github.com/MSLNZ/GTC"
+Tracker = "https://github.com/MSLNZ/GTC/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "GTC/__init__.py"
+pattern = 'version = "(?P<version>[^"]+)"'
+
+[tool.pytest.ini_options]
+addopts = [
+    "--cov=GTC",
+    "--cov-report=html",
+    "--cov-config=pyproject.toml",
+    "--doctest-modules",
+    "--doctest-glob=*.rst",
+    "--import-mode=importlib",
+    "--ignore=benchmarking/speed.py",
+    "--ignore=docs/conf.py",
+    "--ignore=test/make_json_v_1_5_0.py",
+    "--ignore=test/make_xml_v_1_5_0.py",
+]
+cache_dir = ".cache/pytest"
+doctest_optionflags = "NORMALIZE_WHITESPACE ELLIPSIS"
+
+[tool.coverage.run]
+branch = true
+data_file = ".cache/coverage/.coverage"
+omit = []
+
+[tool.coverage.report]
+exclude_lines = [
+  "pragma: no cover",
+  "pragma: no branch",
+  "if TYPE_CHECKING:",
+  "if __name__ == .__main__.:",
+]
+
+[tool.coverage.html]
+directory = ".cache/coverage"
+title = "GTC coverage report"

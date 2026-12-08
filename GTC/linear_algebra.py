@@ -328,8 +328,7 @@ def det(a):
 
     **Example**::
 
-        >>> x = la.uarray( range(4) )
-        >>> x.shape = 2,2
+        >>> x = la.uarray( range(4) ).reshape(2,2)
         >>> print(x)
         [[0 1]
         [2 3]]

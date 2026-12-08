@@ -4,7 +4,7 @@ import numpy
 
 from GTC import *
 
-from testing_tools import *
+from test.testing_tools import *
 
 TOL = 1E-13 
             
@@ -851,7 +851,7 @@ class TestEnsembleWSComplex(unittest.TestCase):
     
 #-----------------------------------------------------
 #
-from test_fitting import simple_sigma_abr
+from test.test_fitting import simple_sigma_abr
 
 class TestLineFit(unittest.TestCase):
 

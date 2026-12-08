@@ -62,7 +62,7 @@ from GTC.linear_algebra import (
     uarray,
 )
 
-from testing_tools import (
+from test.testing_tools import (
     equivalent,
     equivalent_complex,
     TOL,

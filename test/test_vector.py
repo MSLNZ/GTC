@@ -10,7 +10,7 @@ from GTC.vector import (
     is_ordered
 )
 
-from testing_tools import *
+from test.testing_tools import *
 
 TOL = 1E-13
 DIGITS = 13

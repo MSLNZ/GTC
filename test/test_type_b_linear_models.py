@@ -13,7 +13,7 @@ DIGITS = 13
 
 from GTC import *
 
-from testing_tools import *
+from test.testing_tools import *
 
 #----------------------------------------------------------------------------
 class TestSVDWLS(unittest.TestCase):
@@ -361,9 +361,8 @@ class TestSVDOLS(unittest.TestCase):
                 7.710529e-08 2.483989e-07 8.002303e-07 2.577985e-06 8.305119e-06 2.675539e-05 8.619393e-05 2.776784e-04 8.945559e-04 2.881860e-03 9.284069e-03 2.990913e-02 9.635387e-02 3.104092e-01 1.000000e+00 3.104092e-01
                 2.393419e-08 7.710529e-08 2.483989e-07 8.002303e-07 2.577985e-06 8.305119e-06 2.675539e-05 8.619393e-05 2.776784e-04 8.945559e-04 2.881860e-03 9.284069e-03 2.990913e-02 9.635387e-02 3.104092e-01 1.000000e+00""".strip().split()
 
-        cv = numpy.array(strings, dtype=float)
-        cv.shape = 16,16 
-        
+        cv = numpy.array(strings, dtype=float).reshape(16,16)
+
         # A value of sigma is used scale the reference data.
         # This creates a "known" CV matrix for testing.
         # Sigma here is based on an SSR value found in the reference without considering correlations
@@ -491,7 +490,7 @@ class TestUncertainNumberSVDOLS(unittest.TestCase):
         equivalent( value(a) ,0.0,TOL)
         equivalent( value(b) ,1.0,TOL)
 
-        from test_fitting import simple_sigma_abr   
+        from test.test_fitting import simple_sigma_abr
         sig_a, sig_b, r = simple_sigma_abr(
             [value(x_i) for x_i in x],
             [value(y_i) for y_i in y],
