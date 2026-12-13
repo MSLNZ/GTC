@@ -6,20 +6,29 @@ Provides LU decomposition functions for Python objects stored in 2D arrays.
 :func:`ludcmp` performs LU decomposition
 :func:`invab` 
 """
+from __future__ import annotations
+
 import array
 from functools import reduce
+from typing import TYPE_CHECKING
 
-import numpy as np 
+import numpy as np
 
-__all__ = (
+if TYPE_CHECKING:
+    from typing import Literal
+
+    from GTC.typing import NDArray1D, NDArray2D
+
+
+__all__: list[str] = [
+    'invab',
+    'ludcmp',
+    'ludet',
     'solve'
-,   'invab'
-,   'ludet'
-,   'ludcmp'
-)
+]
 
 # -------------------------------------------------------------
-def ludcmp(a):
+def ludcmp(a: NDArray2D) -> tuple[NDArray2D, array.array[int], Literal[-1, 1]]:
     """
     Return (a_lu,idx,parity), where 'a_lu' is `a` decomposed
     
@@ -52,7 +61,7 @@ def ludcmp(a):
 
     indx = array.array('l',[0] * N)   # Holds indices
     vv = array.array('d',[0.0] * N)   
-    parity = 1
+    parity: Literal[-1, 1] = 1
 
     for i in range(N):
         big = 0.0
@@ -103,7 +112,7 @@ def ludcmp(a):
     return (a,indx,parity)
 
 #----------------------------------------------------------------------------
-def _lubksb(a_lu,idx,b):
+def _lubksb(a_lu: NDArray2D, idx: array.array[int], b: NDArray1D) -> NDArray1D:
     """
     LU back-substitution 
 
@@ -153,9 +162,9 @@ def _lubksb(a_lu,idx,b):
     return b
 
 #---------------------------------------------------------
-def invab(a,b):
+def invab(a: NDArray2D, b: NDArray2D) -> NDArray2D:
     """
-    Return the solution `x` to the linear equation`a.x = b` when `b` is 2D
+    Return the solution `x` to the linear equation `a.x = b` when `b` is 2D
     
     `a` and `b` must be array-like
     Neither `a` or `b` are changed by the function 
@@ -178,18 +187,12 @@ def invab(a,b):
 
     # For each column in matrix `b`
     for j in range(M):
-    
-        # TODO: consider a slice here
-        col = _lubksb(a_lu,idx,[ b[i,j] for i in range(N) ])
-        
-        # TODO: consider a slice here
-        for i in range(N):
-            y[i,j] = col[i]
-            
+        y[:,j] = _lubksb(a_lu,idx,b[:,j])
+
     return y
 
 # -----------------------------------------------------------------
-def ludet(a_lu,p):
+def ludet(a_lu: NDArray2D, p: Literal[-1, 1]) -> float:
     """
     Return the determinant of a matrix `a` using its LU decomposition `a_lu`
 
@@ -217,7 +220,7 @@ def ludet(a_lu,p):
     )
 
 #------------------------------------------------
-def solve(a,b):
+def solve(a: NDArray2D, b: NDArray1D) -> NDArray1D:
     """
     Return the solution `x` for `a.x = b` 
     
