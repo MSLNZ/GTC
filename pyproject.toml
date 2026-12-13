@@ -75,6 +75,7 @@ addopts = [
     "--ignore=docs/conf.py",
     "--ignore=test/make_json_v_1_5_0.py",
     "--ignore=test/make_xml_v_1_5_0.py",
+    "--ignore=GTC/typing.py",
 ]
 cache_dir = ".cache/pytest"
 doctest_optionflags = "NORMALIZE_WHITESPACE ELLIPSIS"
