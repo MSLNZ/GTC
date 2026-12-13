@@ -30,6 +30,7 @@ GTC Modules
     Linear models: type-A <API/type_a_linear_models.rst>
     Linear models: type-B <API/type_b_linear_models.rst>
     Formatting uncertain numbers <API/formatting.rst>
+    Type annotations <API/typing.rst>
 
 Examples
 --------
