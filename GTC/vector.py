@@ -18,17 +18,48 @@ of elements is checked when appending (but not during construction).
 Copyright (c) 2026, Measurement Standards Laboratory of New Zealand.
 
 """
-cmp = lambda a, b: (a > b) - (a < b)
+from __future__ import annotations
 
-__all__ = (
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
+    from typing import Protocol, TypeAlias
+
+    # 2-tuple elementary UID, 3-tuple intermediate UID or (inf, inf)
+    UID: TypeAlias = tuple[float, ...]
+
+    class HasUid(Protocol):
+        """Any object that has a `uid` attribute as a tuple[float, ...].
+
+        The Vector.index value is actually a list[Node | INF_UID]
+        or a list[Leaf | INF_UID]. The INF_UID class gets appended
+        to signify when a merge has ended and gets removed later.
+
+        A Vector only uses the `uid` attribute of Node or Leaf or
+        INF_UID for sorting purposes when merging Vectors.
+
+        Annotating Vector.index as being list[HasUid] achieves
+        the desired type-checking behaviour of how a Vector
+        operates at runtime.
+        """
+        @property
+        def uid(self) -> UID: ...
+
+
+__all__: list[str] = [
     'Vector',
-    'scale_vector',
-    'scale_vector_twice',
+    'extend_vector',
     'merge_vectors',
     'merge_weighted_vectors',
     'merge_weighted_vectors_twice',
-    'extend_vector'
-)
+    'scale_vector',
+    'scale_vector_twice'
+]
+
+
+def cmp(a: UID, b: UID) -> int:
+    return (a > b) - (a < b)
 
 # The `cmp` function works as follows.
 # Tuples and lists are compared lexicographically by comparing 
@@ -66,8 +97,14 @@ class Vector:
     A Vector is a collection of ordered index-value pairs.
     
     """
-    
-    def __init__(self,*args,**kwargs):
+
+    def __init__(
+        self,
+        *,
+        copy: Vector | None = None,
+        index: list[HasUid] | None = None,
+        value: list[float] | None = None
+    ) -> None:
         """
         Vector()                # construct an empty vector
         Vector(copy=v)          # construct a copy of vector 'v'
@@ -78,74 +115,61 @@ class Vector:
         but not checked.
         
         """
-        if len(kwargs) == 0 and len(args) == 0:
-            self._index = []
-            self._value = []
-            
-        elif len(args) == 1:
-            # Construct from a sequence of index-value pairs
-            items = args[0]
-            self._index, self._value = zip(*items) if len(items) else ([], [])
-            
-        elif 'copy' in kwargs:
-            copy = kwargs['copy']
+        self._index: list[HasUid]
+        self._value: list[float]
+
+        if copy is not None:
             self._index = list(copy._index)
             self._value = list(copy._value)
-            
-        elif 'index' in kwargs and 'value' in kwargs:
-        
+        elif (index is None) and (value is None):
+            self._index = []
+            self._value = []
+        else:
             # References to the index and value sequences are stored,
-            # instead of making copies. Because of this we need to ensure 
-            # the mutability of input sequences 
-            idx = kwargs['index']
-            if getattr(idx,'append',None) is None:
+            # instead of making copies. Because of this we need to ensure
+            # the mutability of input sequences
+            if index is None or getattr(index,'append',None) is None:
                 raise RuntimeError(
-                    f"mutable sequence required, got {type(idx)!r}"
+                    f"mutable sequence required, got {type(index)!r}"
                 )
                 
-            val = kwargs['value']
-            if getattr(val,'append',None) is None:
+            if value is None or getattr(value,'append',None) is None:
                 raise RuntimeError(
-                    f"mutable sequence required, got {type(val)!r}"
+                    f"mutable sequence required, got {type(value)!r}"
                 )
-                
-            self._index = idx
-            self._value = val
-            
-        elif len(kwargs) != 0:
-            raise RuntimeError(
-                f"unidentified keywords '{kwargs.keys()}'"
-            )
+
+            self._index = index
+            self._value = value
 
 ### There appears to be a large overhead associated with this            
 ##        if __debug__: 
 ##            # Vector is ordered initially   
 ##            assert is_ordered(self), self._index
                 
-    def __len__(self):
+    def __len__(self) -> int:
         return len(self._index)
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[HasUid]:
         return iter(self._index)
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str( dict( zip(self._index,self._value) ) )
 
-    def __contains__(self,i):
+    def __contains__(self, i: HasUid) -> bool:
         return i in self._index
-        
-    def __getitem__(self,i):
+
+    def __getitem__(self, i: HasUid) -> float:
         return self._value[ self._index.index(i) ]
 
-    def get(self,i,default=None):
+    def get(self, i: HasUid, default: float | None = None) -> float | None:
         # TODO: use bisect to speed this up, because
         # it impacts on the calculation of covariances
         try:
             return self._value[ self._index.index(i) ]
         except ValueError:
             return default
-        
-    def items(self):
+
+    def items(self) -> Iterator[tuple[HasUid, float]]:
         return zip(self._index,self._value)
     
     # NB: `keys` and `values` are exposing the 
@@ -157,22 +181,22 @@ class Vector:
     # and value sequences. 
     # TODO: look at whether there is a significant 
     # time penalty associated with this change.
-    def keys(self):
+    def keys(self) -> list[HasUid]:
         return self._index
 
-    def values(self):
+    def values(self) -> list[float]:
         return self._value
 
-    def iteritems(self):
+    def iteritems(self) -> Iterator[tuple[HasUid, float]]:
         return zip(self._index,self._value)
-    
-    def iterkeys(self):
+
+    def iterkeys(self) -> Iterator[HasUid]:
         return iter(self._index)
 
-    def itervalues(self):
+    def itervalues(self) -> Iterator[float]:
         return iter(self._value)
 
-    def insert(self,k,v):
+    def insert(self, k: HasUid, v: float) -> None:
         """
         Insert `v` at the correct position for `k` 
         
@@ -183,16 +207,16 @@ class Vector:
         
         self._index.insert(i,k)
         self._value.insert(i,v)
-        
-    def extend(self,it):
+
+    def extend(self, it: Iterator[tuple[HasUid, float]]) -> None:
         """
         Append the elements in the iterator `it`
         
         """
         for i,v in it:
             self.append(i,v)
-        
-    def append(self,i,v):
+
+    def append(self, i: HasUid, v: float) -> None:
         """
         Append one (i,v) pair to the vector.
 
@@ -208,7 +232,7 @@ class Vector:
         self._index.append(i)
         self._value.append(v)
  
-    def pop(self):
+    def pop(self) -> tuple[HasUid, float]:
         """
         Remove and return the last item 
         
@@ -219,7 +243,7 @@ class Vector:
         return i,v 
         
 #--------------------------------------------------------------
-def is_ordered(v):
+def is_ordered(v: Vector) -> bool:
     """
     The invariant for all Vector operations.
     
@@ -236,7 +260,7 @@ def is_ordered(v):
         return True    
             
 #--------------------------------------------------------------
-def scale_vector(v,w):
+def scale_vector(v: Vector, w: float) -> Vector:
     """
     Return a Vector containing the values in `v` multiplied by 'w'
 
@@ -261,8 +285,8 @@ def scale_vector(v,w):
         # `v` is empty
         return Vector()
 
-        #--------------------------------------------------------------
-def merge_vectors(v1,v2):
+#--------------------------------------------------------------
+def merge_vectors(v1: Vector, v2: Vector) -> Vector:
     """
     Return a vector obtained by merging the vector arguments
     
@@ -277,9 +301,9 @@ def merge_vectors(v1,v2):
     """
     if (len(v1) == 0): return v2
     if (len(v2) == 0): return v1
-        
-    value = []
-    index = []
+
+    value: list[float] = []
+    index: list[HasUid] = []
 
     if v1._index == v2._index:
         # No need to check indices => much faster
@@ -328,7 +352,7 @@ def merge_vectors(v1,v2):
     return Vector( index=index, value=value )
 
 #--------------------------------------------------------------
-def merge_weighted_vectors(v1,w1,v2,w2):
+def merge_weighted_vectors(v1: Vector, w1: float, v2: Vector, w2: float) -> Vector:
     """
     Return a Vector formed by merging and weighting `v1` and `v2`.
 
@@ -351,9 +375,9 @@ def merge_weighted_vectors(v1,w1,v2,w2):
         
     if (w1 == 1.0) and (w2 == 1.0):
         return merge_vectors(v1,v2)
-        
-    value = []
-    index = []
+
+    value: list[float] = []
+    index: list[HasUid] = []
 
     if v1._index == v2._index:
         # No need to check indices => much faster
@@ -402,7 +426,7 @@ def merge_weighted_vectors(v1,w1,v2,w2):
     return Vector( value=value, index=index )
 
 #--------------------------------------------------------------
-def scale_vector_twice(v,w):
+def scale_vector_twice(v: Vector, w: tuple[float, float]) -> tuple[Vector, Vector]:
     """
     Return a pair of Vectors weighted by different amounts.
     
@@ -434,7 +458,12 @@ def scale_vector_twice(v,w):
         )
 
 #--------------------------------------------------------------
-def merge_weighted_vectors_twice(v1,w1,v2,w2):
+def merge_weighted_vectors_twice(
+    v1: Vector,
+    w1: tuple[float, float],
+    v2: Vector,
+    w2: tuple[float, float]
+) -> tuple[Vector, Vector]:
     """
     Return a pair of Vectors obtained by merging `v1` and `v2` 
     with different weightings
@@ -457,10 +486,10 @@ def merge_weighted_vectors_twice(v1,w1,v2,w2):
         
     if (len(v2) == 0):
         return scale_vector_twice(v1,w1)
-        
-    value1 = []
-    value2 = []
-    index = []
+
+    value1: list[float] = []
+    value2: list[float] = []
+    index: list[HasUid] = []
 
     w11,w21 = w1
     w12,w22 = w2
@@ -521,7 +550,7 @@ def merge_weighted_vectors_twice(v1,w1,v2,w2):
     )
 
 #--------------------------------------------------------------
-def extend_vector(v1,v2):
+def extend_vector(v1: Vector, v2: Vector) -> Vector:
     """
     Return a Vector containing all the indices in `v1` and `v2`
     
