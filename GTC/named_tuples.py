@@ -1,241 +1,216 @@
-from collections import namedtuple
+from __future__ import annotations
 
-VarianceAndDof = namedtuple('VarianceAndDof','cv, df')
-""":obj:`~collections.namedtuple`: Values of the variance and degrees of freedom.
- 
-.. attribute:: cv
-  
-   Variance.
-  
-.. attribute:: df
-  
-   :class:`float`: Degrees of freedom.
- 
-"""
+from typing import TYPE_CHECKING, NamedTuple
 
-VarianceCovariance = namedtuple('VarianceCovariance','rr, ri, ir, ii')
-""":obj:`~collections.namedtuple`: Values of variance-covariance for a complex quantity
- 
-.. attribute:: rr
-  
-   :class:`float`: variance in the real component
-  
-.. attribute:: ri
-  
-   :class:`float`: covariance between the real and imaginary components
- 
-.. attribute:: ir
-  
-   :class:`float`: covariance between the real and imaginary components
-   
-.. attribute:: ii
-  
-   :class:`float`: variance in the imaginary component
+if TYPE_CHECKING:
+    from GTC.lib import UncertainReal
+    from GTC.typing import ElementaryUid, IntermediateUid
 
-   """
 
-StandardUncertainty = namedtuple('StandardUncertainty','real,imag')
-""":obj:`~collections.namedtuple`: Standard uncertainty values of a complex quantity
- 
-.. attribute:: real
-  
-   :class:`float`: standard uncertainty in the real component
-   
-.. attribute:: imag
-  
-   :class:`float`: standard uncertainty in the imaginary component
-   
-"""
+class VarianceAndDof(NamedTuple):
+    """Values of the variance and degrees of freedom."""
 
-StandardDeviation = namedtuple('StandardDeviation','real,imag')
-""":obj:`~collections.namedtuple`: Standard deviation values of a complex quantity
- 
-.. attribute:: real
-  
-   :class:`float`: standard deviation in the real component
-   
-.. attribute:: imag
-  
-   :class:`float`: standard deviation in the imaginary component
-   
-"""
+    cv: float
+    """Variance."""
 
-ComponentOfUncertainty = namedtuple('ComponentOfUncertainty','rr, ri, ir, ii')
-""":obj:`~collections.namedtuple`: Component of uncertainty values for a complex quantity
- 
-.. attribute:: rr
-  
-   :class:`float`: real component with respect to real component
-  
-.. attribute:: ri
-  
-   :class:`float`: real component with respect to imaginary component
- 
-.. attribute:: ir
-  
-   :class:`float`: imaginary component with respect to real component
-   
-.. attribute:: ii
-  
-   :class:`float`: imaginary component with respect to imaginary component
+    df: float
+    """Degrees of freedom."""
 
-   """
 
-JacobianMatrix = namedtuple('JacobianMatrix','rr, ri, ir, ii')
-""":obj:`~collections.namedtuple`: Partial derivatives of one complex with respect to another
- 
-.. attribute:: rr
-  
-   :class:`float`: real component with respect to real component
-  
-.. attribute:: ri
-  
-   :class:`float`: real component with respect to imaginary component
- 
-.. attribute:: ir
-  
-   :class:`float`: imaginary component with respect to real component
-   
-.. attribute:: ii
-  
-   :class:`float`: imaginary component with respect to imaginary component
+class VarianceCovarianceAndDof(NamedTuple):
+    """Values of the variance-covariance and degrees of freedom."""
 
-"""
+    cv: VarianceCovariance
+    """Variance-covariance for a complex quantity."""
 
-Influence = namedtuple('Influence','label, u, uid')
-""":obj:`~collections.namedtuple`: label, value, and identifier of a component of uncertainty
- 
-.. attribute:: label
-  
-   :class:`str`: influence quantity label
-   
-.. attribute:: u
-  
-   :class:`float`: component of uncertainty
-   
-.. attribute:: uid
-  
-   :class:`tuple`: unique identifier of the uncertain number
-   
-..  versionadded:: 1.3.7
-    The attribute `uid` has been added
-        
-"""
+    df: float
+    """Degrees of freedom."""
 
-Component = namedtuple('Component','uid, u')
-""":obj:`~collections.namedtuple`: unique identifier and value of a component of uncertainty
- 
-.. attribute:: uid
-  
-   :class:`tuple`: unique identifier tuple
-   
-.. attribute:: u
-  
-   :class:`float`: component of uncertainty
-   
-"""
 
-CorrelationMatrix = namedtuple("CorrelationMatrix","rr,ri,ir,ii")
-""":obj:`~collections.namedtuple`: Correlation coefficients for a pair of quantities ``x`` and ``y``
- 
-.. attribute:: rr
-  
-   :class:`float`: correlation between ``x.real`` and ``y.real``
-  
-.. attribute:: ri
-  
-   :class:`float`: correlation between ``x.real`` and ``y.imag``
- 
-.. attribute:: ir
-  
-   :class:`float`: correlation between ``x.imag`` and ``y.real``
-   
-.. attribute:: ii
-  
-   :class:`float`: correlation between ``x.imag`` and ``y.imag``
+class VarianceCovariance(NamedTuple):
+    """Values of variance-covariance for a complex quantity."""
 
-"""
+    rr: float
+    """Variance in the real component."""
 
-CovarianceMatrix = namedtuple("CovarianceMatrix","rr,ri,ir,ii")
-""":obj:`~collections.namedtuple`: Values of covariance for a pair of quantities ``x`` and ``y``
- 
-.. attribute:: rr
-  
-   :class:`float`: covariance between ``x.real`` and ``y.real``
-  
-.. attribute:: ri
-  
-   :class:`float`: covariance between ``x.real`` and ``y.imag``
- 
-.. attribute:: ir
-  
-   :class:`float`: covariance between ``x.imag`` and ``y.real``
-   
-.. attribute:: ii
-  
-   :class:`float`: covariance between ``x.imag`` and ``y.imag``
+    ri: float
+    """Covariance between the real and imaginary components."""
 
-"""
+    ir: float
+    """Covariance between the imaginary and real components."""
 
-InterceptSlope = namedtuple('InterceptSlope','a b')
-""":obj:`~collections.namedtuple`: Values for intercept ``a`` and slope ``b``
- 
-.. attribute:: a
-  
-   :class:`~.lib.UncertainReal`: intercept
-  
-.. attribute:: b
-  
-   :class:`~.lib.UncertainReal`: slope
-"""
+    ii: float
+    """Variance in the imaginary component."""
+
+
+class StandardUncertainty(NamedTuple):
+    """Standard uncertainty values of a complex quantity."""
+
+    real: float
+    """Standard uncertainty in the real component."""
+
+    imag: float
+    """Standard uncertainty in the imaginary component."""
+
+
+class StandardDeviation(NamedTuple):
+    """Standard deviation values of a complex quantity."""
+
+    real: float
+    """Standard deviation in the real component."""
+
+    imag: float
+    """Standard deviation in the imaginary component."""
+
+
+class ComponentOfUncertainty(NamedTuple):
+    """Component of uncertainty values for a complex quantity."""
+
+    rr: float
+    """Real component with respect to real component."""
+
+    ri: float
+    """Real component with respect to imaginary component."""
+
+    ir: float
+    """Imaginary component with respect to real component."""
+
+    ii: float
+    """Imaginary component with respect to imaginary component."""
+
+
+class JacobianMatrix(NamedTuple):
+    """Partial derivatives of one complex with respect to another."""
+
+    rr: float
+    """Real component with respect to real component."""
+
+    ri: float
+    """Real component with respect to imaginary component."""
+
+    ir: float
+    """Imaginary component with respect to real component."""
+
+    ii: float
+    """Imaginary component with respect to imaginary component."""
+
+
+class Influence(NamedTuple):
+    """Label, value and identifier of a component of uncertainty."""
+
+    label: str
+    """Influence quantity label."""
+
+    u: float
+    """Component of uncertainty."""
+
+    uid: (
+        ElementaryUid
+        | IntermediateUid
+        | tuple[ElementaryUid, ElementaryUid]
+        | tuple[IntermediateUid, IntermediateUid]
+    )
+    """Unique identifier of the uncertain number.
+
+    ..  versionadded:: 1.3.7
+        The attribute `uid` has been added
+    """
+
+
+class Component(NamedTuple):
+    """Unique identifier and value of a component of uncertainty."""
+
+    uid: (
+        ElementaryUid
+        | IntermediateUid
+        | tuple[ElementaryUid, ElementaryUid]
+        | tuple[IntermediateUid, IntermediateUid]
+    )
+    """Unique identifier of the uncertain number."""
+
+    u: float
+    """Component of uncertainty."""
+
+
+class CorrelationMatrix(NamedTuple):
+    """Correlation coefficients for a pair of quantities ``x`` and ``y``."""
+
+    rr: float
+    """Correlation between ``x.real`` and ``y.real``."""
+
+    ri: float
+    """Correlation between ``x.real`` and ``y.imag``."""
+
+    ir: float
+    """Correlation between ``x.imag`` and ``y.real``."""
+
+    ii: float
+    """Correlation between ``x.imag`` and ``y.imag``."""
+
+
+class CovarianceMatrix(NamedTuple):
+    """Values of covariance for a pair of quantities ``x`` and ``y``."""
+
+    rr: float
+    """Covariance between ``x.real`` and ``y.real``."""
+
+    ri: float
+    """Covariance between ``x.real`` and ``y.imag``."""
+
+    ir: float
+    """Covariance between ``x.imag`` and ``y.real``."""
+
+    ii: float
+    """Covariance between ``x.imag`` and ``y.imag``."""
+
+
+class InterceptSlope(NamedTuple):
+    """Values for intercept ``a`` and slope ``b``."""
+
+    a: UncertainReal
+    """Intercept."""
+
+    b: UncertainReal
+    """Slope."""
+
 
 # TODO should the r attribute be added for symmetry with the complex case?
-FormattedUncertainReal = namedtuple('FormattedUncertainReal', 'x u df label')
-""":obj:`~collections.namedtuple`: The formatted representation of an :class:`~.lib.UncertainReal` number.
+class FormattedUncertainReal(NamedTuple):
+    """The formatted representation of an :class:`~GTC.lib.UncertainReal` number.
 
-.. versionadded:: 1.4.0
+    .. versionadded:: 1.4.0
+    """
 
-.. attribute:: x
+    x: float
+    """Value."""
 
-   :class:`float`: value 
+    u: float
+    """Standard uncertainty."""
 
-.. attribute:: u
+    df: float
+    """Degrees of freedom."""
 
-   :class:`float`: standard uncertainty
+    label: str | None
+    """The label of the :class:`~GTC.lib.UncertainReal` number."""
 
-.. attribute:: df
 
-   :class:`float`: degrees of freedom
+class FormattedUncertainComplex(NamedTuple):
+    """The formatted representation of an :class:`~GTC.lib.UncertainComplex` number.
 
-.. attribute:: label
+    .. versionadded:: 1.4.0
+    """
 
-   :class:`str`: the label of the :class:`~.lib.UncertainReal` number
+    x: complex
+    """Value."""
 
-"""
+    u: StandardUncertainty
+    """Standard uncertainty."""
 
-FormattedUncertainComplex = namedtuple('FormattedUncertainComplex', 'x u r df label')
-""":obj:`~collections.namedtuple`: The formatted representation of an :class:`~.lib.UncertainComplex` number.
+    r: float
+    """Correlation coefficient between real and imaginary components."""
 
-.. versionadded:: 1.4.0
+    df: float
+    """Degrees of freedom."""
 
-.. attribute:: x
-
-   :class:`complex`: value 
-
-.. attribute:: u
-
-   :class:`StandardUncertainty`: standard uncertainty
-
-.. attribute:: r
-
-   :class:`float`: correlation coefficient between real and imaginary components
-
-.. attribute:: df
-
-   :class:`float`: degrees of freedom
-
-.. attribute:: label
-
-   :class:`str`: the label of the :class:`~.lib.UncertainComplex` number
-
-"""
+    label: str | None
+    """The label of the :class:`~GTC.lib.UncertainComplex` number."""

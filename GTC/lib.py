@@ -21,6 +21,7 @@ from GTC.named_tuples import (
     JacobianMatrix,
     CorrelationMatrix,
     CovarianceMatrix,
+    VarianceCovarianceAndDof,
 )
 from GTC import (
     inf, 
@@ -4386,7 +4387,7 @@ def willink_hall(x):
         )
     
     if _is_uncertain_complex_constant(x):
-        return VarianceAndDof((0.,0.,0.,0.),inf)
+        return VarianceCovarianceAndDof(VarianceCovariance(0.,0.,0.,0.),inf)
         
     real = x.real
     imag = x.imag
@@ -4404,8 +4405,8 @@ def willink_hall(x):
         else:
             cv = 0.0
            
-        return VarianceAndDof(
-            (vr,cv,cv,vi),
+        return VarianceCovarianceAndDof(
+            VarianceCovariance(vr,cv,cv,vi),
             real.df if real.is_elementary else imag.df
         )
     else:
@@ -4440,7 +4441,7 @@ def willink_hall(x):
             degrees_of_freedom_u.count(inf) == len(degrees_of_freedom_u) and 
             degrees_of_freedom_d.count(inf) == len(degrees_of_freedom_d)
         ):
-            return VarianceAndDof( std_variance_covariance_complex(x), inf )
+            return VarianceCovarianceAndDof( std_variance_covariance_complex(x), inf )
         
         # -------------------------------------------------------------------
         # Initially clear the accumulators
@@ -4543,7 +4544,7 @@ def willink_hall(x):
                                 # but `j` is correlated with a component of `i`
                                 # Do not expect this case to be allowed
                                 assert False, 'unexpected'
-                                # return VarianceAndDof(
+                                # return VarianceCovarianceAndDof(
                                     # std_variance_covariance_complex(x),
                                     # nan
                                 # )
@@ -4602,7 +4603,7 @@ def willink_hall(x):
             # This is a pathological case that occurs when
             # all components have zero uncertainty. We can't
             # work out the DoF in this case.
-            return VarianceAndDof(var,nan)
+            return VarianceCovarianceAndDof(var,nan)
             
         # Normalisation constant for better numerical stability
         u2_bar = (sum_u11 + sum_u22)**2/4.0  
@@ -4627,7 +4628,7 @@ def willink_hall(x):
         except ZeroDivisionError:
             dof = inf
             
-        return VarianceAndDof(var,dof)
+        return VarianceCovarianceAndDof(var,dof)
            
 #----------------------------------------------------------------------------
 def complex_ensemble(seq,df):

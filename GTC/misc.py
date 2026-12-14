@@ -1,16 +1,20 @@
-import numpy as np
+from __future__ import annotations
+
 from collections.abc import Sequence
+
+import numpy as np
+
 
 #----------------------------------------------------------------------------
 # Do not consider strings as sequences
-def is_sequence(array):
+def is_sequence(array: object) -> bool:
     if isinstance(array, (str, bytes)): 
         return False
     else:
         return isinstance(array, Sequence)
 
 #----------------------------------------------------------------------------
-def _dtype_float(a):
+def _dtype_float(a: np.ndarray[tuple[int, ...], np.dtype[np.number]]) -> type[np.float64] | np.dtype:
     """Promote integer arrays to float 
     
     Use this to avoid creating an array that might truncate values when 
@@ -26,7 +30,7 @@ def _dtype_float(a):
             return np.float64
             
 #----------------------------------------------------------------------------
-def is_numeric_non_complex(value):
+def is_numeric_non_complex(value: object) -> bool:
     if isinstance(value, (int, float)):
         return True
     elif np.issubdtype(type(value), np.number):
@@ -35,7 +39,7 @@ def is_numeric_non_complex(value):
         return False
 
 #----------------------------------------------------------------------------
-def is_numeric_complex(value):
+def is_numeric_complex(value: object) -> bool:
     if isinstance(value, complex):
         return True
     elif np.issubdtype(type(value), np.number):
