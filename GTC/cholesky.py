@@ -1,23 +1,28 @@
 """
+Cholesky decomposition.
 """
-import math 
-import cmath 
+
+from __future__ import annotations
+
+import cmath
+import math
+from typing import TYPE_CHECKING
+
 import numpy as np
 
-from GTC.misc import (
-    is_numeric_non_complex, 
-    is_numeric_complex,
-    _dtype_float
-)
+from GTC.misc import _dtype_float, is_numeric_complex, is_numeric_non_complex
 
-__all__ = ('cholesky_decomp',)
+if TYPE_CHECKING:
+    from GTC._typing import NDArray2D
+
+__all__: list[str] = ['cholesky_decomp']
             
 #----------------------------------------------------------------------------
-def cholesky_decomp(a):
+def cholesky_decomp(a: NDArray2D) -> NDArray2D:
     """
     Evaluate the Cholesky decomposition of matrix ``a``
     
-    .. versionadded:: 1.4.x
+    .. versionadded:: 2.0.0
     
     :arg a: - positive definite matrix of ``float`` or ``complex`` 
     
@@ -72,11 +77,11 @@ def cholesky_decomp(a):
     return L
     
 #----------------------------------------------------------------------------
-def cholesky_inv(L):
+def cholesky_inv(L: NDArray2D) -> NDArray2D:
     """
     Return the inverse of a lower triangular matrix ``L``
     
-    .. versionadded:: 1.4.x
+    .. versionadded:: 2.0.0
     
     :arg L: a matrix obtained by Cholesky decomposition
     
