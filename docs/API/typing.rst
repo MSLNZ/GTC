@@ -3,5 +3,5 @@
 GTC Typing
 ==========
 
-.. automodule:: GTC.typing
+.. automodule:: GTC._typing
    :members:
