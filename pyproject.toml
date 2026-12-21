@@ -61,7 +61,7 @@ build-backend = "hatchling.build"
 
 [tool.hatch.version]
 path = "GTC/__init__.py"
-pattern = 'version = "(?P<version>[^"]+)"'
+pattern = 'version: str = "(?P<version>[^"]+)"'
 
 [tool.pytest.ini_options]
 addopts = [
