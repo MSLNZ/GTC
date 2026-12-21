@@ -26,8 +26,10 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
     from typing import Protocol, TypeAlias
 
+    from GTC._typing import ElementaryUid, IntermediateUid
+
     # 2-tuple elementary UID, 3-tuple intermediate UID or (inf, inf)
-    UID: TypeAlias = tuple[float, ...]
+    UID: TypeAlias = ElementaryUid | IntermediateUid
 
     class HasUid(Protocol):
         """Any object that has a `uid` attribute as a tuple[float, ...].
@@ -45,6 +47,8 @@ if TYPE_CHECKING:
         """
         @property
         def uid(self) -> UID: ...
+        @property
+        def label(self) -> str | None: ...  # required for reporting.budget()
 
 
 __all__: list[str] = [
@@ -311,8 +315,8 @@ def merge_vectors(v1: Vector, v2: Vector) -> Vector:
         index = v1._index
     else:
         # A marker at the ends: must remove afterwards!
-        v1.append(INF_UID,0)
-        v2.append(INF_UID,0)
+        v1.append(INF_UID,0)  # ty: ignore[invalid-argument-type]
+        v2.append(INF_UID,0)  # ty: ignore[invalid-argument-type]
         # Merge vectors by iteration
         it1 = v1.iteritems()
         it2 = v2.iteritems()
@@ -385,8 +389,8 @@ def merge_weighted_vectors(v1: Vector, w1: float, v2: Vector, w2: float) -> Vect
         index = v1._index
     else:
         # A marker at the ends: must remove afterwards!
-        v1.append(INF_UID,0)
-        v2.append(INF_UID,0)        
+        v1.append(INF_UID,0)  # ty: ignore[invalid-argument-type]
+        v2.append(INF_UID,0)  # ty: ignore[invalid-argument-type]
         # Merge vectors by iteration
         it1 = v1.iteritems()
         it2 = v2.iteritems()
@@ -500,8 +504,8 @@ def merge_weighted_vectors_twice(
         index = v1._index
     else:
         # A marker at the ends: must remove afterwards!
-        v1.append(INF_UID,0)
-        v2.append(INF_UID,0)
+        v1.append(INF_UID,0)  # ty: ignore[invalid-argument-type]
+        v2.append(INF_UID,0)  # ty: ignore[invalid-argument-type]
 
         # Merge vectors by iteration
         it1 = v1.iteritems()

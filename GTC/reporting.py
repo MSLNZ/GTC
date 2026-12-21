@@ -44,45 +44,54 @@ Module contents
 ---------------
 
 """
+from __future__ import annotations
+
 import math
 import numbers
-from operator import attrgetter as getter
 from functools import reduce
+from operator import attrgetter as getter
+from typing import TYPE_CHECKING, overload
 
-from scipy import special, optimize
+from scipy import optimize, special
 
+from GTC import inf, inf_dof
 from GTC.misc import is_sequence
-
-from GTC.named_tuples import (
-    Influence,
-    Component                   
-)
+from GTC.named_tuples import Component, Influence, JacobianMatrix
 from GTC.vector import extend_vector
-from GTC import (
-    inf,
-    inf_dof,
-)
 
-__all__ = (
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+    from typing import Literal
+
+    from typing_extensions import TypeIs
+
+    from GTC._typing import ElementaryUid, IntermediateUid
+    from GTC.lib import UncertainComplex, UncertainReal
+    from GTC.named_tuples import ComponentOfUncertainty, VarianceCovariance
+    from GTC.uncertain_array import UncertainArray
+
+
+__all__: list[str] = [
     'budget',
     'components',
-    'k_factor',
-    'k_to_dof',
+    'is_ucomplex',
+    'is_ureal',
     'k2_factor_sq',
     'k2_to_dof',
-    'u_component',
+    'k_factor',
+    'k_to_dof',
     'sensitivity',
-    'is_ureal',
-    'is_ucomplex',
-    'v_bar',
     'u_bar',
-)
+    'u_component',
+    'v_bar',
+]
 
 #--------------------------------------------------------------------------
-uid_str = lambda id: f"{id[0]:d}_{id[1]:d}"
+def uid_str(id: tuple[int, ...]) -> str:
+    return f"{id[0]:d}_{id[1]:d}"
 
 #--------------------------------------------------------------------------
-def is_ureal(x):
+def is_ureal(x: object) -> TypeIs[UncertainReal]:
     """Return ``True`` if ``x`` is an uncertain real number
     
     **Example**::
@@ -93,12 +102,12 @@ def is_ureal(x):
         
     """
     try:
-        return x.is_ureal
+        return x.is_ureal  # ty: ignore[missing-attribute]
     except AttributeError:
         return False
     
 #--------------------------------------------------------------------------
-def is_ucomplex(z):
+def is_ucomplex(z: object) -> TypeIs[UncertainComplex]:
     """Return ``True`` if ``z`` is an uncertain complex number
     
     **Example**::
@@ -109,12 +118,12 @@ def is_ucomplex(z):
 
     """
     try:
-        return z.is_ucomplex
+        return z.is_ucomplex  # ty: ignore[missing-attribute]
     except AttributeError:
         return False
         
 #------------------------------------------------------------
-def _df_k2(k2,p,nu1,TOL):
+def _df_k2(k2: float, p: float, nu1: float, TOL: float) -> float:
     """
     Return `nu2` such that the integral of 
     F(nu1,nu2) from -infty to `x` is `p`
@@ -126,7 +135,7 @@ def _df_k2(k2,p,nu1,TOL):
     # we must vary the `nu2` argument until the
     # returned value equals `p`.
     # `fdtr` returns the integral of F probability density from -infty to `x`
-    def fn(nu2):
+    def fn(nu2: float) -> float:
         x = k2**2 * nu2/ ( nu1*(nu2+1) )  
         # return pf(x,nu1,nu2) - p 
         return special.fdtr(nu1,nu2,x) - p 
@@ -152,7 +161,7 @@ def _df_k2(k2,p,nu1,TOL):
         
     return inf       
 #----------------------------------------------------------------------------
-def k2_to_dof(k2,p=95):
+def k2_to_dof(k2: float, p: float= 95) -> float:
     """Return the dof corresponding to a bivariate coverage factor `k2`  
     
     :arg k2: coverage factor (>0)
@@ -180,7 +189,7 @@ def k2_to_dof(k2,p=95):
     return _df_k2(k2,p,2,1E-7) + 1
 
 #----------------------------------------------------------------------------
-def k2_factor_sq(df=inf,p=95):
+def k2_factor_sq(df: float= inf, p: float = 95) -> float:
     """Return a squared coverage factor for an elliptical uncertainty region
 
     :arg df: the degrees-of-freedom (>=2)
@@ -217,8 +226,8 @@ def k2_factor_sq(df=inf,p=95):
         raise RuntimeError(f"invalid df={df!r}")
  
 #----------------------------------------------------------------------------
-def k_factor(df=inf,p=95):
-    """Return the a coverage factor for an uncertainty interval
+def k_factor(df: float = inf, p: float = 95) -> float:
+    """Return the coverage factor for an uncertainty interval
 
     :arg df: the degrees-of-freedom (>1)
     :arg p: the coverage probability (%)
@@ -250,7 +259,7 @@ def k_factor(df=inf,p=95):
         raise RuntimeError( f"invalid df: {df}" )
    
 #----------------------------------------------------------------------------
-def k_to_dof(k,p=95):
+def k_to_dof(k: float, p: float= 95) -> float:
     """Return the dof corresponding to a univariate coverage factor `k` 
     
     :arg k: coverage factor (>0)
@@ -279,7 +288,22 @@ def k_to_dof(k,p=95):
         return float(df) if df < inf_dof else inf
 
 #----------------------------------------------------------------------------
-def sensitivity(y,x):
+@overload
+def sensitivity(y: UncertainReal, x: UncertainReal) -> float: ...
+
+@overload
+def sensitivity(y: UncertainArray, x: UncertainArray) -> UncertainArray: ...
+
+@overload
+def sensitivity(y: UncertainComplex, x: UncertainReal | UncertainComplex) -> JacobianMatrix: ...
+
+@overload
+def sensitivity(y: UncertainReal | UncertainComplex, x: UncertainComplex) -> JacobianMatrix: ...
+
+def sensitivity(
+    y: UncertainReal | UncertainComplex | UncertainArray,
+    x: UncertainReal | UncertainComplex | UncertainArray
+) -> float | JacobianMatrix | UncertainArray:
     """Return the first partial derivative of ``y`` with respect to ``x``
 
     :arg y: :class:`~lib.UncertainReal` or :class:`~lib.UncertainComplex` or :class:`.UncertainArray` 
@@ -369,7 +393,22 @@ def sensitivity(y,x):
         ) 
         
 #----------------------------------------------------------------------------
-def u_component(y,x):
+@overload
+def u_component(y: UncertainReal, x: UncertainReal) -> float: ...
+
+@overload
+def u_component(y: UncertainArray, x: UncertainArray) -> UncertainArray: ...
+
+@overload
+def u_component(y: UncertainComplex, x: UncertainReal | UncertainComplex) -> ComponentOfUncertainty: ...
+
+@overload
+def u_component(y: UncertainReal | UncertainComplex, x: UncertainComplex) -> ComponentOfUncertainty: ...
+
+def u_component(
+    y: UncertainReal | UncertainComplex | UncertainArray,
+    x: UncertainReal | UncertainComplex | UncertainArray
+) -> float | ComponentOfUncertainty | UncertainArray:
     """Return the component of uncertainty in ``y`` due to ``x``
     
     :arg y: :class:`~lib.UncertainReal` or :class:`~lib.UncertainComplex` or :class:`.UncertainArray` 
@@ -413,7 +452,7 @@ def u_component(y,x):
         )
 
 #----------------------------------------------------------------------------
-def u_bar(ucpt):
+def u_bar(ucpt: float | Sequence[float] | ComponentOfUncertainty) -> float:
     """Return the magnitude of a component of uncertainty
     
     :arg ucpt: a component of uncertainty
@@ -455,9 +494,9 @@ def u_bar(ucpt):
         )
         
 #----------------------------------------------------------------------------
-def v_bar(cv):
-    """Return the trace of ``cv`` divided by 2 
-    
+def v_bar(cv: Sequence[float] | VarianceCovariance) -> float:
+    """Return the trace of ``cv`` divided by 2
+
     :arg cv: a variance-covariance matrix
     :type cv: 4-element sequence of float
     
@@ -482,17 +521,21 @@ def v_bar(cv):
     return (cv[0] + cv[3]) / 2.0
 
 #----------------------------------------------------------------------------
-def components(y,**kwargs):
+def components(
+    y: UncertainReal | UncertainComplex,
+    *,
+    influences: Sequence[UncertainReal | UncertainComplex] | None = None,
+    trim: float = 0.01,
+    max_number: int | None = None,
+    intermediate: bool = False,
+) -> list[Component]:
     r"""Return a sequence of uid-component of uncertainty pairs
 
-    :arg y: :class:`~lib.UncertainReal` or :class:`~lib.UncertainComplex`:  an uncertain number
-
-    :arg \**kwargs: Keyword arguments:
-
-        * influences: a sequence of uncertain numbers
-        * trim (:class:`float`): control of the smallest included magnitude for ``u``
-        * max_number (:class:`int`): return no more than ``max_number`` components
-        * intermediate (:class:`bool`): report all intermediate components
+    :param y: an uncertain number
+    :param influences: a sequence of uncertain numbers
+    :param trim: control of the smallest included magnitude for ``u``
+    :param max_number: return no more than ``max_number`` components
+    :param intermediate: report all intermediate components
 
     :returns: A sequence of :obj:`~named_tuples.Component` namedtuples is
         returned, each with the attributes ``uid`` and ``u`` for a
@@ -517,12 +560,10 @@ def components(y,**kwargs):
     .. versionadded 1.3.7::
 
 """
-    # Keyword options
-    influences = kwargs.get('influences') 
-    trim = kwargs.get('trim', 0.01)
-    max_number = kwargs.get('max_number')
-    intermediate = kwargs.get('intermediate', False)
-    
+    uids: list[ElementaryUid | IntermediateUid | tuple[ElementaryUid, ElementaryUid] | tuple[IntermediateUid, IntermediateUid]]
+    values: list[float]
+    this_budget: list[Component]
+
     # Some combinations are incompatible
     if intermediate and influences is not None:
         raise RuntimeError(
@@ -542,7 +583,7 @@ def components(y,**kwargs):
             
         elif intermediate:
             # The argument 'y' could be in the list 
-            n_y_uid = y._node.uid if y.is_intermediate else 0
+            n_y_uid = y._node.uid if y.is_intermediate else 0  # ty: ignore[missing-union-attribute]
             
             uids = []
             values = []
@@ -611,7 +652,7 @@ def components(y,**kwargs):
                         # to a summary value
                         u=u_bar([ur_0,ur_1,ui_0,ui_1])
                                                     
-                        uids.append(ir_0.complex)
+                        uids.append(ir_0.complex)  # ty: ignore[invalid-argument-type]
                         values.append(u)
 
                     else:
@@ -663,7 +704,7 @@ def components(y,**kwargs):
                         # to a summary value
                         u=u_bar([ur_0,ur_1,ui_0,ui_1])
                                                     
-                        uids.append(ir_0.complex)
+                        uids.append(ir_0.complex)  # ty: ignore[invalid-argument-type]
                         values.append(u)
 
                     else:
@@ -671,8 +712,10 @@ def components(y,**kwargs):
                         # this is still a matrix, which is then reduced 
                         # to a summary value
                         u=u_bar([ur_0,0,ui_0,0])
-                        
-                        uids.append(ir_0.complex)
+
+                        # TODO: In the "else" case ir_0 cannot have a "complex" attribute.
+                        #  This may need to be replaced with uids.append(ir_0.uid)
+                        uids.append(ir_0.complex)  # ty: ignore[missing-attribute]
                         values.append(u)
                         
             except StopIteration:
@@ -707,19 +750,25 @@ def components(y,**kwargs):
     return this_budget
     
 #----------------------------------------------------------------------------
-def budget(y,**kwargs):
+def budget(
+    y: UncertainReal | UncertainComplex,
+    *,
+    influences: Sequence[UncertainReal | UncertainComplex] | None = None,
+    key: Literal["u", "label"] | None = "u",
+    reverse: bool = True,
+    trim: float = 0.01,
+    max_number: int | None = None,
+    intermediate: bool = False,
+) -> list[Influence]:
     r"""Return a sequence of `Influence` objects
 
-    :arg y: :class:`~lib.UncertainReal` or :class:`~lib.UncertainComplex`:  an uncertain number
-
-    :arg \**kwargs: Keyword arguments:
-
-            * influences: a sequence of uncertain numbers
-            * key (:class:`str`): a sorting key (``'u'`` or ``'label'``)
-            * reverse (:class:`bool`): the sorting order (forward or reverse)
-            * trim (:class:`float`): to control the smallest reported magnitudes
-            * max_number (:class:`int`): to return no more than `max_number` components
-            * intermediate (:class:`bool`): to report all intermediate components
+    :param y: an uncertain number
+    :param influences: a sequence of uncertain numbers
+    :param key: a sorting key (``'u'`` or ``'label'``), if `None` do not sort
+    :param reverse: the sorting order (forward or reverse)
+    :param trim: to control the smallest reported magnitudes
+    :param max_number: to return no more than `max_number` components
+    :param intermediate: to report all intermediate components
 
     :returns: A sequence of :obj:`~named_tuples.Influence` namedtuples.
 
@@ -784,14 +833,11 @@ def budget(y,**kwargs):
         Added the `intermediate` keyword argument. 
         
     """  
-    # Keyword options
-    influences = kwargs.get('influences') 
-    key = kwargs.get('key', 'u') 
-    reverse = kwargs.get('reverse', True)
-    trim = kwargs.get('trim', 0.01)
-    max_number = kwargs.get('max_number')
-    intermediate = kwargs.get('intermediate', False)
-    
+    uids: list[ElementaryUid | IntermediateUid | tuple[ElementaryUid, ElementaryUid] | tuple[IntermediateUid, IntermediateUid]]
+    labels: list[str]
+    values: list[float]
+    this_budget: list[Influence]
+
     # Some combinations are incompatible
     if intermediate and influences is not None:
         raise RuntimeError(
@@ -818,7 +864,7 @@ def budget(y,**kwargs):
             
         elif intermediate:
             # The argument 'y' could be in the list 
-            n_y_uid = y._node.uid if y.is_intermediate else 0
+            n_y_uid = y._node.uid if y.is_intermediate else 0  # ty: ignore[missing-union-attribute]
             
             uids = []
             labels = []
@@ -904,7 +950,7 @@ def budget(y,**kwargs):
                             # to label the complex influence
                             label = ir_0.label[:-3]
                             
-                        uids.append( ir_0.complex )                        
+                        uids.append( ir_0.complex )  # ty: ignore[invalid-argument-type]
                         labels.append(label)
                         values.append(u)
 
@@ -972,7 +1018,7 @@ def budget(y,**kwargs):
                             # to label the complex influence
                             label = ir_0.label[:-3]
                             
-                        uids.append( ir_0.complex )                        
+                        uids.append( ir_0.complex )  # ty: ignore[invalid-argument-type]
                         labels.append(label)
                         values.append(u)
 
