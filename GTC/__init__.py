@@ -6,8 +6,10 @@ The method of uncertainty propagation is compatible with the approach described
 in the 'Guide to the Expression of Uncertainty in Measurement' - the GUM.
 
 """
-import math
+from __future__ import annotations
+
 import cmath
+import math
 import sys
 
 #----------------------------------------------------------------------------
