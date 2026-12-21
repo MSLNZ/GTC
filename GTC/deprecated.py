@@ -1,30 +1,34 @@
-"""
-This module contains a `deprecated` function that may be used
-as a decorator to mark a function, class or method as deprecated.
-"""
+"""Indicate that a function, class or method is deprecated."""
+
+from __future__ import annotations
+
 import functools
-import inspect
 import os
 import re
 import textwrap
 import warnings
+from typing import TYPE_CHECKING, NamedTuple
 
 from GTC import version
 
+if TYPE_CHECKING:
+    from typing import Literal, TypeAlias, TypeVar
+
+    ActionKind: TypeAlias = Literal["default", "error", "ignore", "always", "once"]
+    _T = TypeVar("_T")
+
+
+__all__: list[str] = ["GTCDeprecationWarning", "deprecated"]
+
 # This environment variable is defined in conftest.py when pytest runs the tests
-_running_tests = os.getenv('GTC_RUNNING_TESTS', 'false') == 'true'
+_running_tests: bool = os.getenv("GTC_RUNNING_TESTS", "false") == "true"
 
 # Strip Sphinx cross-reference syntax (like ":class:" and ":py:func:") from
 # warning messages that are passed to warnings.warn(). The format of the syntax
 # are ":role:`foo`" and ":domain:role:`foo`", where ``role`` and ``domain``
 # match "[a-zA-Z]+"
-_regex_remove_role = re.compile(
-    r'(?: : [a-zA-Z]+ )? : [a-zA-Z]+ : (`[^`]*`)', flags=re.X)
-
-
-__all__ = (
-    'GTCDeprecationWarning',
-    'deprecated',
+_regex_remove_role: re.Pattern[str] = re.compile(
+    r"(?: : [a-zA-Z]+ )? : [a-zA-Z]+ : (`[^`]*`)", flags=re.VERBOSE
 )
 
 
@@ -46,185 +50,155 @@ class GTCDeprecationWarning(UserWarning):
     """
 
 
-def deprecated(*args, **kwargs):
-    """Use as a decorator to mark a function, class or method as deprecated.
+class deprecated:
+    """Use as a decorator to indicate that a function, class or method is deprecated.
 
-    :param args: The number of positional arguments may either be zero or one.
-        If one, then it must be the reason (as a string) why the object is
-        deprecated.
+    A Sphinx `"warning::"` directive may also be added to the documented object.
 
-        Examples,
-
-            @deprecated
-            def foo():
-
-            @deprecated()
-            def foo():
-
-            @deprecated("The reason why `foo` is deprecated")
-            def foo():
-
-    :param kwargs: The following keyword arguments may be specified.
-
-        action : str or None
-            The type of filter to use when the warning is issued. One of
-            "always", "default", "error", "ignore" or "once".
-            If None, the global warning-filter setting is used. Default is None.
+    Args:
+        action: The type of filter to use when the warning is issued.
+            One of "always", "default", "error", "ignore" or "once".
+            If `None`, the global warning-filter setting is used.
             See https://docs.python.org/3/library/warnings.html#the-warnings-filter
-
-        category : Type[Warning]
-            The type of Warning class to use. Default is GTCDeprecationWarning.
-
-        deprecated_in : str or None
-            The version that the wrapped object became deprecated in.
-            Default is None.
-
-        docstring_line_width : int
-            The maximum line width of the deprecation message that gets
-            appended to the docstring of the wrapped object. In order for
-            the message to be appended to the docstring, `update_docstring`
-            must be True. Default is 79.
-
-        kind : str or None
-            The kind of object that is wrapped (e.g., "function", "class",
-            "staticmethod"). The `inspect` module determines the value of
-            `kind`, but `inspect` may sometimes fail to identify the object
-            appropriately, in which case, you can explicitly specify the
-            kind of object that is wrapped (which will skip inspection).
-            Default is None.
-
-        prefix : str or None
-            The text to insert before the deprecation message that is
-            constructed from other keyword arguments. For example, you may
-            want to insert the newline character so that when warnings.warn()
-            is called, the deprecation message appears on a new line.
-            Default is None.
-
-        reason : str or None
-            The reason for issuing the warning. Default is None.
-
-        remove_in : str or None
-            The version that the wrapped object is planned to be removed in.
+        category: The type of Warning class to use.
+        deprecated_in: The version that the object became deprecated in.
+        docstring_line_width: The maximum line width of the deprecation message
+            that gets appended to the docstring of the wrapped object. In order
+            for the message to be appended to the docstring, `update_docstring`
+            must be `True`.
+        kind: The kind of object that is wrapped (e.g., "function", "class").
+        prefix: The text to insert before the generic deprecation message.
+            For example, you may want to insert the newline character so that
+            when warnings.warn() is called, the deprecation message appears
+            on a new line.
+        remove_in: The version that the wrapped object is planned to be removed in.
             If the tests are running (i.e., a GTC_RUNNING_TESTS environment
             variable is set to be "true") and the version of GTC is greater
             than or equal to the `remove_in` value, an exception is raised
             when @deprecated` is called (not when the wrapped object is
             called), which occurs when the module that contains the deprecated
-            object gets imported. Default is None.
+            object gets imported.
+        stacklevel: Number of frames up the stack that issued the warning.
+        suffix: The text to insert after the generic deprecation message.
+        update_docstring: Whether to append the deprecation message (as a
+            Sphinx "warning::" directive) to the docstring of the wrapped object.
 
-        stacklevel : int
-            Number of frames up the stack that issued the warning. Default is 3.
+    Examples,
+    ```python
+    @deprecated(deprecated_in="1.5", remove_in="2.0")
+    def foo():
 
-        update_docstring : bool
-            Whether to append the deprecation message (as a Sphinx "warning::"
-            directive) to the docstring of the wrapped object. Default is True.
-
-        Examples,
-
-            @deprecated(reason="Stop using")
-            def foo():
-
-            @deprecated("Stop using", deprecated_in="1.5", remove_in="2.0")
-            def foo():
-
-            @deprecated("Use :func:`bar` instead", action="error")
-            def foo():
-
+    @deprecated(suffix="Use :func:`bar` instead")
+    def foo():
+    ```
     """
-    def wrapper(obj):
-        message, warn_kw = _prepare_warning(obj, **kwargs)
-        message = _regex_remove_role.sub(r'\1', message)
 
-        @functools.wraps(obj)
-        def _wrapper(*a, **kw):
-            # *a and **kw are the arguments and keyword arguments
-            # that the wrapped object takes
-            _warn(message, **warn_kw)
-            return obj(*a, **kw)
-        return _wrapper
+    def __init__(
+        self,
+        *,
+        action: ActionKind | None = None,
+        category: type[Warning] = GTCDeprecationWarning,
+        deprecated_in: str = "",
+        docstring_line_width: int = 79,
+        kind: str = "",
+        prefix: str = "",
+        remove_in: str = "",
+        stacklevel: int = 3,
+        suffix: str = "",
+        update_docstring: bool = True,
+    ) -> None:
+        self.action: ActionKind | None = action
+        self.category: type[Warning] = category
+        self.deprecated_in: str = deprecated_in
+        self.docstring_line_width: int = docstring_line_width
+        self.kind: str = kind
+        self.prefix: str = prefix
+        self.remove_in: str = remove_in
+        self.stacklevel: int = stacklevel
+        self.suffix: str = suffix
+        self.update_docstring: bool = update_docstring
 
-    if not (args or kwargs):
-        # Handles @deprecated()
-        return deprecated
+    def __call__(self, arg: _T, /) -> _T:
+        message, warn_args = _prepare_warning(
+            arg,
+            action=self.action,
+            category=self.category,
+            deprecated_in=self.deprecated_in,
+            docstring_line_width=self.docstring_line_width,
+            kind=self.kind,
+            prefix=self.prefix,
+            remove_in=self.remove_in,
+            stacklevel=self.stacklevel,
+            suffix=self.suffix,
+            update_docstring=self.update_docstring,
+        )
 
-    if args:
-        if len(args) > 1:
-            raise SyntaxError(
-                f'@deprecated{args} has too many arguments, '
-                f'only the reason (as a string) is allowed')
+        message = _regex_remove_role.sub(r"\1", message)
 
-        arg0 = args[0]
+        if isinstance(arg, type):  # deprecated Class
+            original_new = arg.__new__
 
-        # Handles if a string is passed in as the first argument, e.g.,
-        #   @deprecated('A message')
-        #   @deprecated('A message', deprecated_in='1.5')
-        if isinstance(arg0, str):
-            return deprecated(reason=arg0, **kwargs)
+            @functools.wraps(original_new)
+            def __new__(cls: type, /, *args: object, **kwargs: object) -> object:
+                _warn(message, *warn_args)
+                return original_new(cls, *args, **kwargs)
 
-        if not (inspect.isfunction(arg0) or inspect.isclass(arg0)):
-            raise TypeError(
-                f'Cannot use @deprecated on an object of type {type(arg0).__name__!r}')
+            arg.__new__ = staticmethod(__new__)  # ty: ignore[invalid-assignment]
+            arg.__deprecated__ = __new__.__deprecated__ = message  # ty: ignore[missing-attribute, invalid-assignment]
+            return arg
 
-        # Handles @deprecated
-        return wrapper(arg0)
+        if callable(arg):
 
-    # Handles keyword arguments, e.g.,
-    #   @deprecated(reason='A message')
-    #   @deprecated(deprecated_in='1.3', remove_in='2.0')
-    def _decorated(func):
-        return wrapper(func)
-    return _decorated
+            @functools.wraps(arg)
+            def wrapper(*args: object, **kwargs: object) -> object:
+                _warn(message, *warn_args)
+                return arg(*args, **kwargs)
+
+            arg.__deprecated__ = wrapper.__deprecated__ = message  # ty: ignore[missing-attribute, invalid-assignment]
+            return wrapper  # ty: ignore[invalid-explicit-return]
+
+        raise TypeError(
+            f"@deprecated decorator must be applied to a class or callable, not {arg!r}"
+        )
 
 
-def _prepare_warning(wrapped,
-                     action=None,
-                     category=GTCDeprecationWarning,
-                     deprecated_in=None,
-                     docstring_line_width=80,
-                     kind=None,
-                     prefix=None,
-                     reason=None,
-                     remove_in=None,
-                     stacklevel=3,
-                     update_docstring=True):
-    """Prepare the deprecation warning.
+class _WarnArgs(NamedTuple):
+    action: ActionKind | None
+    category: type[Warning]
+    stacklevel: int
 
-    :param wrapped: A callable object that is deprecated.
 
-    All other keyword arguments are defined in :func:`deprecated`.
-
-    :return: The warning message and the keyword arguments for :func:`_warn`.
-    :rtype: tuple[str, dict]
-    """
+def _prepare_warning(
+    wrapped: object,
+    *,
+    action: ActionKind | None,
+    category: type[Warning],
+    deprecated_in: str,
+    docstring_line_width: int,
+    kind: str,
+    prefix: str,
+    remove_in: str,
+    stacklevel: int,
+    suffix: str,
+    update_docstring: bool,
+) -> tuple[str, _WarnArgs]:
+    """Prepare the deprecation warning."""
     if not kind:
-        if inspect.isfunction(wrapped):
-            args = inspect.getfullargspec(wrapped).args
+        kind = "class" if isinstance(wrapped, type) else "function"
 
-            if args and args[0] == 'self':
-                kind = 'method'
-            elif args and args[0] == 'cls':
-                kind = 'classmethod'
-            else:  # Could be a function or staticmethod, assume function
-                kind = 'function'
-        elif inspect.isclass(wrapped):
-            kind = 'class'
-        else:
-            kind = 'callable object'
-
-    # Builds the deprecation message
-    msg = []
+    msg: list[str] = []
     if prefix:
         msg.append(prefix)
-    msg.append(f'The {kind} `{wrapped.__name__}` is deprecated')
+    msg.append(f"The {kind} `{wrapped.__name__}` is deprecated")  # ty: ignore[missing-attribute]
     if deprecated_in:
-        msg.append(f' since version {deprecated_in}')
+        msg.append(f" since version {deprecated_in}")
     if remove_in:
-        msg.append(f' and is planned for removal in version {remove_in}')
-    msg.append('. ')
-    if reason:
-        msg.append(reason)
+        msg.append(f" and is planned for removal in version {remove_in}")
+    msg.append(". ")
+    if suffix:
+        msg.append(suffix)
 
-    message = ''.join(msg).rstrip()
+    message = "".join(msg).rstrip()
 
     if update_docstring:
         wrapped.__doc__ = _append_sphinx_directive(
@@ -233,54 +207,51 @@ def _prepare_warning(wrapped,
             docstring_line_width=docstring_line_width,
         )
     else:
+        import inspect
+
         wrapped.__doc__ = inspect.cleandoc(wrapped.__doc__ or "")
 
     if _running_tests and (
-            remove_in and
-            tuple(map(int, version.split('.')[:3])) >=
-            tuple(map(int, remove_in.split('.')))):
+        remove_in
+        and tuple(map(int, version.split(".")[:3]))
+        >= tuple(map(int, remove_in.split(".")))
+    ):
         raise RuntimeError(
-            f'Dear GTC developer, you are still using a {kind} that '
-            f'should be removed:\n{message}'
+            f"Dear GTC developer, you are still using a {kind} that should be removed:\n{message}"
         )
 
-    if action == 'module':
+    if action == "module":
         raise ValueError('Using action="module" is not supported')
 
-    warn_kw = {'action': action, 'category': category, 'stacklevel': stacklevel}
-    return message, warn_kw
+    return message, _WarnArgs(action=action, category=category, stacklevel=stacklevel)
 
 
-def _append_sphinx_directive(docstring,
-                             message,
-                             docstring_line_width=79):
-    """Append the "warning::" Sphinx directive to a docstring.
+def _append_sphinx_directive(
+    docstring: str | None,
+    message: str,
+    docstring_line_width: int = 79,
+) -> str:
+    """Append the `"warning::"` Sphinx directive to a docstring.
 
-    :param docstring: The docstring of an object.
-    :type docstring: str or None
-
-    :param message: The warning message, without the "warning::" directive.
-    :type message: str
-
-    All other keyword arguments are defined in :func:`deprecated`.
-
-    :return: The docstring with the directive appended.
-    :rtype: str
+    Args:
+        docstring: The original docstring.
+        message: The warning message to append to `docstring`.
+        docstring_line_width: The maximum line width of the docstring.
     """
     # A docstring can be None
-    docstring = docstring or ''
+    docstring = docstring or ""
 
     # The docstring may either start on the same line as the triple
     # quotes or on the next line. Ensure that the dedent() function
     # handles either case correctly.
-    lines = docstring.rstrip().splitlines(True) or ['']
-    docstring = lines[0] + textwrap.dedent(''.join(lines[1:]))
+    lines = docstring.rstrip().splitlines(True) or [""]
+    docstring = lines[0] + textwrap.dedent("".join(lines[1:]))
 
-    indent = '   '
+    indent = "   "
     width = max(1, docstring_line_width - len(indent))
 
     # there must be at least one empty line before the Sphinx directive
-    directive = ['\n\n.. warning::']
+    directive = ["\n\n.. warning::"]
     for line in message.splitlines():
         if line:
             directive.append(
@@ -289,36 +260,40 @@ def _append_sphinx_directive(docstring,
                     width=width,
                     initial_indent=indent,
                     subsequent_indent=indent,
-                ))
+                )
+            )
         else:
-            directive.append('')
+            directive.append("")
 
     # an empty line should follow the Sphinx directive
-    directive.append('')
+    directive.append("")
 
-    return docstring + '\n'.join(directive)
+    return docstring + "\n".join(directive)
 
 
-def _warn(message,
-          action=None,
-          category=GTCDeprecationWarning,
-          stacklevel=3):
+def _warn(
+    message: str,
+    action: ActionKind | None,
+    category: type[Warning],
+    stacklevel: int,
+) -> None:
     """Issue a warning, or maybe ignore it or raise an exception.
 
-    :param message: The warning message.
-    :type message: str
-
-    All other keyword arguments are defined in :func:`deprecated`.
+    Args:
+        message: The warning message.
+        action: The type of filter to use when the warning is issued.
+        category: The type of Warning class to use.
+        stacklevel: Number of frames up the stack that issued the warning.
     """
     # When specifying the action, the catch_warnings() context manager allows
-    # the warning behavior to be modified when entering the context and is
+    # the warning behaviour to be modified when entering the context and is
     # restored when exiting. Using the context manager is required so that the
     # application's global context is not modified. In the case of "once", this
     # has the effect of restoring the internal call counter, so a warning message
     # is issued every time the line issuing the warning is called. Therefore,
     # for action="once" (and "default") we treat it equivalent to not specifying
     # the action.
-    if action and action not in ('once', 'default'):
+    if action and action not in ("once", "default"):
         with warnings.catch_warnings():
             warnings.simplefilter(action, category)
             warnings.warn(message, category=category, stacklevel=stacklevel)
