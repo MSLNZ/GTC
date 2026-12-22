@@ -727,7 +727,7 @@ class TestComponents(unittest.TestCase):
         ) )
  
         # Third possibility: declared result
-        result(x1 + y1,label='x2')
+        x2 = result(x1 + y1,label='x2')
         
         # NB, expect 2 items. 
         # Here 3 is a possible fault 
@@ -748,6 +748,37 @@ class TestComponents(unittest.TestCase):
             TOL
         ) )
 
+    def test_intermediate_complex_with_real_intermediate(self):
+        # A complex result that depends on a real intermediate result.
+        # This exercises the `else` branch for real influences in the
+        # `is_ucomplex(y)` / `intermediate` case of components() and budget().
+
+        x = ureal(1,1,label="x")
+        y = ureal(1,1,label="y")
+        z_val = 3+4j
+        z = ucomplex(z_val,1,label="z")
+
+        r = result(x + y,label='r')     # real intermediate, u = sqrt(2)
+        u_r = math.sqrt(2)
+        expected = abs(z_val) * u_r / math.sqrt(2)
+
+        # Undeclared complex result, then declared complex result
+        for w in (r * z, result(r * z,label='w')):
+
+            # components(): only the real intermediate `r` is expected,
+            # `z` is elementary and `w` itself is excluded
+            cpts = rp.components(w,intermediate=True)
+            self.assertEqual( len(cpts), 1 )
+            self.assertEqual( cpts[0].uid, r.uid )
+            self.assertTrue( equivalent(cpts[0].u, expected, TOL) )
+
+            # budget(): same expectations, plus the label
+            bud = rp.budget(w,intermediate=True)
+            self.assertEqual( len(bud), 1 )
+            self.assertEqual( bud[0].uid, r.uid )
+            self.assertEqual( bud[0].label, 'r' )
+            self.assertTrue( equivalent(bud[0].u, expected, TOL) )
+            
     def test_intermediate_complex(self):
         
         x = ucomplex(1,1,label="x")

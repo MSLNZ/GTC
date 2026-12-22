@@ -620,7 +620,8 @@ def components(
         else:
             this_budget = [ ]
         
-    elif is_ucomplex(y):        
+    elif is_ucomplex(y):   
+
         if influences is None and not intermediate:
             
             # Ensure that the influence vectors have the same keys
@@ -691,7 +692,7 @@ def components(
                     ii_0,ui_0 = next(it_im)
 
                     if hasattr(ir_0,'complex'):
-                        
+
                         # The next item is always the imaginary component
                         ir_1,ur_1 = next(it_re)
                         ii_1,ui_1 = next(it_im)
@@ -713,9 +714,7 @@ def components(
                         # to a summary value
                         u=u_bar([ur_0,0,ui_0,0])
 
-                        # TODO: In the "else" case ir_0 cannot have a "complex" attribute.
-                        #  This may need to be replaced with uids.append(ir_0.uid)
-                        uids.append(ir_0.complex)  # ty: ignore[missing-attribute]
+                        uids.append(ir_0.uid)  # ty: ignore[missing-attribute]
                         values.append(u)
                         
             except StopIteration:
