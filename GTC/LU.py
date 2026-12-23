@@ -17,7 +17,7 @@ import numpy as np
 if TYPE_CHECKING:
     from typing import Literal
 
-    from GTC.typing import NDArray1D, NDArray2D
+    from GTC._typing import NDArray1D, NDArray2D
 
 
 __all__: list[str] = [

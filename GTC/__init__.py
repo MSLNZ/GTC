@@ -6,24 +6,26 @@ The method of uncertainty propagation is compatible with the approach described
 in the 'Guide to the Expression of Uncertainty in Measurement' - the GUM.
 
 """
-import math
+from __future__ import annotations
+
 import cmath
+import math
 import sys
 
 #----------------------------------------------------------------------------
 # Global constants, etc
 
 # The degrees of freedom is considered infinite above `inf_dof`
-inf_dof = 1E5
+inf_dof: float = 1E5
 
-inf = float('inf')
-nan = float('nan')
+inf: float = float('inf')
+nan: float = float('nan')
 
-EPSILON = sys.float_info.epsilon 
+EPSILON: float = sys.float_info.epsilon
 
 #----------------------------------------------------------------------------
 
-__all__ = (
+__all__: list[str] = [
         'ureal'
     ,   'multiple_ureal'
     ,   'multiple_ucomplex'
@@ -82,24 +84,11 @@ __all__ = (
     ,   'create_format'
     ,   'apply_format'
     ,   'to_string'
-)
+]
 
-#----------------------------------------------------------------------------
-if sys.version_info[:2] < (3, 8):
-    import warnings
-    warnings.simplefilter('once', DeprecationWarning)
-    warnings.warn(
-        f'GTC will stop supporting Python {sys.version_info.major}.{sys.version_info.minor} in GTC version 2.0. '
-        f'GTC 2.0 will require Python 3.8, or above. '
-        f'Please update your version of Python.',
-        DeprecationWarning,
-        stacklevel=2
-    )
-    del warnings
-#----------------------------------------------------------------------------
-version = "2.0.0.dev0"
+version: str = "2.0.0.dev0"
 
-copyright = """Copyright (c) 2026, \
+copyright: str = """Copyright (c) 2026, \
 Measurement Standards Laboratory of New Zealand"""
 
 from .core import *

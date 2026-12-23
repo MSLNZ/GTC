@@ -61,7 +61,7 @@ build-backend = "hatchling.build"
 
 [tool.hatch.version]
 path = "GTC/__init__.py"
-pattern = 'version = "(?P<version>[^"]+)"'
+pattern = 'version: str = "(?P<version>[^"]+)"'
 
 [tool.pytest.ini_options]
 addopts = [
@@ -75,7 +75,7 @@ addopts = [
     "--ignore=docs/conf.py",
     "--ignore=test/make_json_v_1_5_0.py",
     "--ignore=test/make_xml_v_1_5_0.py",
-    "--ignore=GTC/typing.py",
+    "--ignore=GTC/_typing.py",
 ]
 cache_dir = ".cache/pytest"
 doctest_optionflags = "NORMALIZE_WHITESPACE ELLIPSIS"

@@ -1,29 +1,28 @@
-# -*- coding: utf-8 -*-
 import locale
 import math
 import sys
 import unittest
 
 from GTC import (
-    ureal,
-    ucomplex,
-    inf_dof,
     inf,
+    inf_dof,
     nan,
+    ucomplex,
+    ureal,
 )
 from GTC.formatting import (
     Format,
-    create_format,
-    to_string,
-    parse,
-    apply_format,
     _nan_or_inf,
     _order_of_magnitude,
     _truncate_dof,
+    apply_format,
+    create_format,
+    parse,
+    to_string,
 )
 from GTC.lib import (
-    UncertainReal,
     UncertainComplex,
+    UncertainReal,
 )
 
 original_locale = locale.getlocale(locale.LC_NUMERIC)
@@ -237,7 +236,7 @@ class TestFormatting(unittest.TestCase):
             self.assertRaises(ValueError, create_format, 1, style=s)
 
         # expect 'digits', not 'digit' (checks for a spelling mistake)
-        self.assertRaises(ValueError, create_format, 1, digit=3)
+        self.assertRaises(TypeError, create_format, 1, digit=3)
 
     def test_nan_or_inf(self):
         nan_or_inf = _nan_or_inf
@@ -1819,7 +1818,7 @@ class TestFormatting(unittest.TestCase):
         self.assertEqual(to_string(uc.u, fmt), '(1.+1.j)')
 
         ur = ureal(1, 0.001)
-        fmt = create_format(ur, hash=1, digits=1)
+        fmt = create_format(ur, hash="#", digits=1)
         self.assertEqual(f'{ur:#.1}',  '1.000(1)')
         self.assertEqual(to_string(ur, fmt),   '1.000(1)')
         self.assertEqual(to_string(ur.x, fmt), '1.000')
@@ -1861,7 +1860,7 @@ class TestFormatting(unittest.TestCase):
         self.assertEqual(to_string(ur.u, fmt), '0.99')
 
         ur = ureal(1, 10)
-        fmt = create_format(ur, hash=1, digits=1)
+        fmt = create_format(ur, hash=True, digits=1)
         self.assertEqual(f'{ur:#.1}',  '0.(10.)')
         self.assertEqual(to_string(ur, fmt),   '0.(10.)')
         self.assertEqual(to_string(ur.x, fmt), '0.')
@@ -1953,16 +1952,16 @@ class TestFormatting(unittest.TestCase):
         self.assertEqual(to_string(uc.u, fmt),    '0000000000000(+1.4+1.2j)')
 
     def test_truncate_dof(self):
-        dof = _truncate_dof(inf, None)
+        dof = _truncate_dof(inf, -1)  # precision=-1 ignored
         self.assertTrue(math.isinf(dof))
 
-        dof = _truncate_dof(nan, None)
+        dof = _truncate_dof(nan, -1)  # precision=-1 ignored
         self.assertTrue(math.isnan(dof))
 
-        dof = _truncate_dof(inf_dof + 1.0, None)
+        dof = _truncate_dof(inf_dof + 1.0, -1)  # precision=-1 ignored
         self.assertTrue(math.isinf(dof))
 
-        dof = _truncate_dof(1e308, None)
+        dof = _truncate_dof(1e308, -1)  # precision=-1 ignored
         self.assertTrue(math.isinf(dof))
 
         dof = _truncate_dof(9.386583765876, 0)

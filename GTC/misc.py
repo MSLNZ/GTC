@@ -1,14 +1,19 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+from typing import TYPE_CHECKING
 
 import numpy as np
 
+if TYPE_CHECKING:
+    from typing import Any
+
+    from typing_extensions import TypeIs
 
 #----------------------------------------------------------------------------
 # Do not consider strings as sequences
-def is_sequence(array: object) -> bool:
-    if isinstance(array, (str, bytes)): 
+def is_sequence(array: object) -> TypeIs[Sequence[Any]]:
+    if isinstance(array, (str, bytes)):
         return False
     else:
         return isinstance(array, Sequence)

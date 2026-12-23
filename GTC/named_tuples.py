@@ -3,8 +3,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, NamedTuple
 
 if TYPE_CHECKING:
+    from GTC._typing import ElementaryUid, IntermediateUid
     from GTC.lib import UncertainReal
-    from GTC.typing import ElementaryUid, IntermediateUid
 
 
 class VarianceAndDof(NamedTuple):

@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from collections.abc import Set as AbstractSet
 
-    from GTC.typing import ElementaryUid, IntermediateUid
+    from GTC._typing import ElementaryUid, IntermediateUid
 
 
 __all__: list[str] = [
