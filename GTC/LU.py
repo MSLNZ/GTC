@@ -45,7 +45,7 @@ def ludcmp(a: NDArray2D) -> tuple[NDArray2D, array.array[int], Literal[-1, 1]]:
 
     Parameters
     ----------
-    a : :class:`UncertainArray`
+    a : :class:`~GTC.uncertain_array.UncertainArray`
     
     """
     if len(a.shape) != 2:

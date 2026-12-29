@@ -55,7 +55,7 @@ The concentration calculation is then simply [#]_ ::
     >>> print( "c_Cd={:G}, u={:G}".format(c_Cd.x,c_Cd.u) )
     c_Cd=1002.7, u=0.835199 
  
-The contributions to the standard uncertainty can be itemised using :func:`reporting.budget`::
+The contributions to the standard uncertainty can be itemised using :func:`~GTC.reporting.budget`::
 
     >>> for i in rp.budget(c_Cd):
     ...     print( " {}: {:G}".format(i.label,i.u) )
@@ -80,5 +80,5 @@ These results can be compared with Figure A1.5 in the CITAC Guide.
 .. rubric:: Footnotes
 
 .. [#] On-line: http://www.citac.cc/QUAM2012_P1.pdf
-.. [#] Functions from the :mod:`type_b` module are used to scale the uncertainty parameter of a non-Gaussian error to obtain the standard deviation.
+.. [#] Functions from the :mod:`~GTC.type_b` module are used to scale the uncertainty parameter of a non-Gaussian error to obtain the standard deviation.
 .. [#] The numbers differ slightly because numbers in the CITAC Guide calculations have been rounded

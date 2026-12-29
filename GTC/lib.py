@@ -561,7 +561,7 @@ class UncertainReal:
         the correlation between the arguments is a real number. 
         
         When an uncertain complex number is provided,
-        a :obj:`~named_tuples.CorrelationMatrix` is returned, 
+        a :obj:`~GTC.named_tuples.CorrelationMatrix` is returned, 
         representing a 2-by-2 matrix of correlation coefficients.
            
         """
@@ -609,7 +609,7 @@ class UncertainReal:
         as a real number. 
         
         When an uncertain complex number is supplied,
-        a :class:`~named_tuples.CovarianceMatrix` is returned, 
+        a :class:`~GTC.named_tuples.CovarianceMatrix` is returned, 
         representing a 2-by-2 variance-covariance matrix.
         
         """
@@ -654,7 +654,7 @@ class UncertainReal:
     def real(self):
         """Return the real component
 
-        :rtype: :class:`~lib.UncertainReal`
+        :rtype: :class:`UncertainReal`
         """
         return self  
     
@@ -663,7 +663,7 @@ class UncertainReal:
     def imag(self):
         """Returns the imaginary component
 
-        :rtype: :class:`~lib.UncertainReal`
+        :rtype: :class:`UncertainReal`
         """
         # Returning an UN constant ensures that an algorithm
         # expecting an uncertain number will not break
@@ -673,7 +673,7 @@ class UncertainReal:
     def conjugate(self):
         """Return the complex conjugate
 
-        :rtype: :class:`~lib.UncertainReal`
+        :rtype: :class:`UncertainReal`
         
         """
         return self.real
@@ -708,7 +708,7 @@ class UncertainReal:
 
         :rtype: float
 
-        Note that ``ur.x`` is equivalent to :func:`value(ur)<core.value>`
+        Note that ``ur.x`` is equivalent to :func:`value(ur)<GTC.core.value>`
         
         **Example**::
 
@@ -727,7 +727,7 @@ class UncertainReal:
 
         :rtype: float
 
-        Note that ``ur.u`` is equivalent to :func:`uncertainty(ur)<core.uncertainty>`
+        Note that ``ur.u`` is equivalent to :func:`uncertainty(ur)<GTC.core.uncertainty>`
         
         **Example**::
 
@@ -754,7 +754,7 @@ class UncertainReal:
         
         :rtype: float
         
-        Note that ``ur.v`` is equivalent to :func:`variance(ur)<core.variance>`
+        Note that ``ur.v`` is equivalent to :func:`variance(ur)<GTC.core.variance>`
         
         **Example**::
 
@@ -784,7 +784,7 @@ class UncertainReal:
         :rtype: float
         
         This is always zero. It is provided for compatibility with  
-        :class:`~.UncertainComplex` but because the imaginary 
+        :class:`UncertainComplex` but because the imaginary 
         component is implicitly zero there is no correlation.
         
         **Example**::
@@ -802,7 +802,7 @@ class UncertainReal:
 
         :rtype: float
 
-        Note ``ur.df`` is equivalent to :func:`dof(ur)<core.dof>`
+        Note ``ur.df`` is equivalent to :func:`dof(ur)<GTC.core.dof>`
         
         **Example**::
 
@@ -838,7 +838,7 @@ class UncertainReal:
         
         :rtype: str
 
-        Note ``ur.label`` is equivalent to :func:`label(ur)<core.label>`
+        Note ``ur.label`` is equivalent to :func:`label(ur)<GTC.core.label>`
         
         **Example**::
 
@@ -859,7 +859,7 @@ class UncertainReal:
     def uid(self):
         """Return the unique identifier for the uncertain number, or ``None``.
 
-        Note that ``un.uid`` is equivalent to :func:`uid(un)<core.uid>`
+        Note that ``un.uid`` is equivalent to :func:`uid(un)<GTC.core.uid>`
         
         .. versionadded:: 1.3.7
 
@@ -2685,7 +2685,7 @@ class UncertainComplex:
         The input argument may be a an uncertain real
         or an uncertain complex number.
                 
-        A :obj:`~named_tuples.CorrelationMatrix` is returned, 
+        A :obj:`~GTC.named_tuples.CorrelationMatrix` is returned, 
         representing a 2-by-2 matrix of correlation coefficients.
         
         """
@@ -2780,7 +2780,7 @@ class UncertainComplex:
         
         The input argument can be an uncertain number or `None`.
                 
-        A :class:`~named_tuples.CovarianceMatrix` is returned, 
+        A :class:`~GTC.named_tuples.CovarianceMatrix` is returned, 
         representing a 2-by-2 variance-covariance matrix.
         
         """
@@ -2844,10 +2844,10 @@ class UncertainComplex:
     def conjugate(self):
         """Return the complex conjugate
 
-        An :class:`~lib.UncertainComplex` object is created by negating the imaginary
+        An :class:`UncertainComplex` object is created by negating the imaginary
         component.
 
-        :rtype: :class:`~lib.UncertainComplex`
+        :rtype: :class:`UncertainComplex`
         
         """
         # NB unary '+' makes a new object with the same uncertainty and value
@@ -2860,7 +2860,7 @@ class UncertainComplex:
 
         :rtype: complex
         
-        Note that ``uc.x`` is equivalent to :func:`value(uc)<core.value>`
+        Note that ``uc.x`` is equivalent to :func:`value(uc)<GTC.core.value>`
         
         **Example**::
 
@@ -2877,9 +2877,9 @@ class UncertainComplex:
     def u(self):
         """Return standard uncertainties for the real and imaginary components
 
-        :rtype: :obj:`~named_tuples.StandardUncertainty`
+        :rtype: :obj:`~GTC.named_tuples.StandardUncertainty`
         
-        Note that ``uc.u`` is equivalent to :func:`uncertainty(uc)<core.uncertainty>`
+        Note that ``uc.u`` is equivalent to :func:`uncertainty(uc)<GTC.core.uncertainty>`
         
         **Example**::
 
@@ -2902,9 +2902,9 @@ class UncertainComplex:
         The uncertainty of an uncertain complex number can be associated with
         a 4-element variance-covariance matrix.
 
-        :rtype: :class:`~named_tuples.VarianceCovariance`
+        :rtype: :class:`~GTC.named_tuples.VarianceCovariance`
         
-        Note that ``uc.v`` is equivalent to :func:`variance(uc)<core.variance>`
+        Note that ``uc.v`` is equivalent to :func:`variance(uc)<GTC.core.variance>`
         
         **Example**::
 
@@ -2949,7 +2949,7 @@ class UncertainComplex:
 
         :rtype: float
         
-        Note that ``uc.df`` is equivalent to :func:`dof(uc)<core.dof>`
+        Note that ``uc.df`` is equivalent to :func:`dof(uc)<GTC.core.dof>`
         
         **Example**::
 
@@ -2972,7 +2972,7 @@ class UncertainComplex:
 
         :rtype: str
         
-        Note that ``uc.label`` is equivalent to :func:`label(uc)<core.label>`
+        Note that ``uc.label`` is equivalent to :func:`label(uc)<GTC.core.label>`
         
         **Example**::
 
@@ -2992,7 +2992,7 @@ class UncertainComplex:
     def uid(self):
         """Return the unique identifier for the uncertain number, or ``None``.
         
-        Note that ``un.uid`` is equivalent to :func:`uid(un)<core.uid>`
+        Note that ``un.uid`` is equivalent to :func:`uid(un)<GTC.core.uid>`
         
         .. versionadded:: 1.3.7
 
@@ -4228,10 +4228,10 @@ def std_variance_covariance_complex(x):
     The variance-covariance matrix characterises the  uncertainty
     of an uncertain complex number.
     
-    :arg :class:`~lib.UncertainComplex`
+    :arg :class:`UncertainComplex`
 
     :returns: a 4-element sequence of float
-    :rtype: :class:`~named_tuples.VarianceCovariance`
+    :rtype: :class:`~GTC.named_tuples.VarianceCovariance`
     
     """
     re, im = x.real, x.imag

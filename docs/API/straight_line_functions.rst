@@ -172,7 +172,7 @@ These results agree with the published values [#]_ ::
 
 Example 4: relative uncertainty in *y*
 ======================================
-A series of six pairs of ``x-y`` observations are used. The uncertainties in the :math:`y` values are not known. However, a scale factor :math:`s_y` is given and it is assumed that, for every observation :math:`y`, the associated uncertainty :math:`u(y) = s_y \sigma`. The common factor :math:`\sigma` is not known, but can be estimated from the residuals. This is done by the function :func:`type_a.line_fit_rwls`.
+A series of six pairs of ``x-y`` observations are used. The uncertainties in the :math:`y` values are not known. However, a scale factor :math:`s_y` is given and it is assumed that, for every observation :math:`y`, the associated uncertainty :math:`u(y) = s_y \sigma`. The common factor :math:`\sigma` is not known, but can be estimated from the residuals. This is done by the function :func:`GTC.type_a.line_fit_rwls`.
 
 We proceed as above ::
 
@@ -238,7 +238,7 @@ Application: an additional response
 -----------------------------------
 After regression, if a further observation of :math:`y` becomes available, or a set of observations, then the corresponding stimulus can be estimated. 
 
-For example, if we wish to know the stimulus :math:`x_1` that gave rise to a response :math:`y_1 = 10.5`, we can use the object ``fit`` returned by the regression (note that :meth:`~type_a.LineFitOLS.x_from_y` takes a sequence of `y` values) ::
+For example, if we wish to know the stimulus :math:`x_1` that gave rise to a response :math:`y_1 = 10.5`, we can use the object ``fit`` returned by the regression (note that :meth:`~GTC.type_a.LineFitOLS.x_from_y` takes a sequence of `y` values) ::
 
     >>> y1 = 10.5
     >>> x1 = fit.x_from_y( [y1] )
@@ -257,7 +257,7 @@ For example, if  :math:`x_2 = 3.5` we can find :math:`y_2` as follows ::
     >>> print( y2 )
     8.04(18)
 
-In this case, the uncertainty reported for :math:`y_2` includes a component for the variability of individual responses. The method :meth:`~type_a.LineFitOLS.y_from_x` incorporates this information from the regression analysis. 
+In this case, the uncertainty reported for :math:`y_2` includes a component for the variability of individual responses. The method :meth:`~GTC.type_a.LineFitOLS.y_from_x` incorporates this information from the regression analysis. 
 
 Alternatively, the mean response to a stimulus :math:`x_2` can be obtained directly from the fitted parameters ::
 

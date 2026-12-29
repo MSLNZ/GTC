@@ -59,7 +59,7 @@ where
     * :math:`\bar{\theta}` is the mean deviation of the test-bed temperature from :math:`20\,^\circ\mathrm{C}` 
     * :math:`\Delta` is a cyclical error in the test-bed temperature
     
-In defining these inputs, functions :func:`type_b.uniform` and :func:`type_b.arcsine` convert the widths of particular error distributions into standard uncertainties [#Gaussian]_. ::
+In defining these inputs, functions :func:`~GTC.type_b.uniform` and :func:`~GTC.type_b.arcsine` convert the widths of particular error distributions into standard uncertainties [#Gaussian]_. ::
 
     alpha_s = ureal( 11.5E-6, type_b.uniform(2E-6), label='alpha_s' )
     d_alpha = ureal(0.0, type_b.uniform(1E-6), 50, label='d_alpha')
@@ -124,7 +124,7 @@ The output is ::
 
     The GUM, in H.1.7, notes that the uncertainty associated with the products :math:`\alpha_\mathrm{s}\,\delta_\theta` and :math:`\delta_\alpha\, \theta` may be underestimated, because in each case one of the factors is estimated as zero.
 
-    The ``GTC`` calculation can include second-order terms associated with a zero product. This can be done by modifying the definitions of ``tmp`` and ``tmp2`` as follows (:func:`function.mul2` includes second-order contributions to the product uncertainty)::
+    The ``GTC`` calculation can include second-order terms associated with a zero product. This can be done by modifying the definitions of ``tmp`` and ``tmp2`` as follows (:func:`~GTC.function.mul2` includes second-order contributions to the product uncertainty)::
 
         # two more intermediate steps
         tmp1 = l_s * function.mul2(d_alpha, theta)

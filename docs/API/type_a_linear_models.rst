@@ -7,7 +7,7 @@ Type-A evaluation of linear models
 The shorter name ``lma`` is defined as an alias for ``type_a_linear_models``,
 to resolve the names of objects in this module.
 
-.. automodule:: type_a_linear_models
+.. automodule:: GTC.type_a_linear_models
 	:members: 
 	:show-inheritance:
 

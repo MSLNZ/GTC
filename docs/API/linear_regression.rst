@@ -21,7 +21,7 @@ Linear regression is performed with ``x`` data, that are considered to be error-
 
     >>> fit = type_a.line_fit(x,y)
 
-The object :class:`~type_a.LineFitOLS` (returned by :func:`type_a.line_fit`) contains the results of the regression and can be used in different ways.
+The object :class:`~GTC.type_a.LineFitOLS` (returned by :func:`~GTC.type_a.line_fit`) contains the results of the regression and can be used in different ways.
 
 Estimates of the slope and intercept
 ------------------------------------

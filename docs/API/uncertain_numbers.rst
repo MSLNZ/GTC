@@ -60,7 +60,7 @@ There are two types of uncertain number: one for real-valued quantities and one 
 Uncertain real numbers
 ----------------------
     
-The function :func:`~core.ureal` is usually the preferred way to define uncertain numbers representing real-valued quantities. 
+The function :func:`~GTC.core.ureal` is usually the preferred way to define uncertain numbers representing real-valued quantities. 
     
 Example: an electrical circuit
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -118,7 +118,7 @@ The angle of 30.4 degrees at 20 metres from the pole has a standard uncertainty 
 Uncertain complex numbers
 -------------------------
 
-The function :func:`~core.ucomplex` is usually preferred for defining uncertain complex numbers. 
+The function :func:`~GTC.core.ucomplex` is usually preferred for defining uncertain complex numbers. 
 
 Example: AC electric circuit 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -155,7 +155,7 @@ If a polar representation of the impedance is preferred, ::
 Uncertain Number Attributes
 ---------------------------
 
-Uncertain number objects have attributes that provide access to: the measured value (the estimate), the uncertainty (of the estimate) and the degrees of freedom (associated with the uncertainty) (see :class:`~lib.UncertainReal`).
+Uncertain number objects have attributes that provide access to: the measured value (the estimate), the uncertainty (of the estimate) and the degrees of freedom (associated with the uncertainty) (see :class:`~GTC.lib.UncertainReal`).
 
 Continuing with the flagpole example, the attributes ``x``, ``u``, ``df`` obtain the value, the uncertainty and the degrees-of-freedom (which is infinity), respectively ::
 
@@ -201,7 +201,7 @@ The calculation becomes ::
 
 This reflects our understanding of the problem better: the numbers :math:`b=15` and :math:`\phi=38` are known, there is nothing 'uncertain' about their values. What is uncertain are the unknown measurement errors :math:`E_b` and :math:`E_\phi`. 
 
-When defining uncertain numbers, setting labels allows an uncertainty budget to be displayed later (see :func:`~reporting.budget`). For instance, ::
+When defining uncertain numbers, setting labels allows an uncertainty budget to be displayed later (see :func:`~GTC.reporting.budget`). For instance, ::
 
     >>> for cpt in rp.budget(H):
     ...     print("{0.label}: {0.u:.3f}".format(cpt))

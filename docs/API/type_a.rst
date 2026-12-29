@@ -10,6 +10,6 @@ Type-B evaluation uses any means other than statistical analysis (i.e., anything
 The shorter name ``ta`` is defined as an alias for ``type_a``,
 to resolve the names of objects defined in this module.
 
-.. automodule:: type_a
+.. automodule:: GTC.type_a
 	:members: 
 	:show-inheritance:

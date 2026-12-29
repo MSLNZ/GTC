@@ -9,7 +9,7 @@ Examples using UncertainArray
 Example 1. Creating an UncertainArray
 -------------------------------------
 
-The following example illustrates how to create an :class:`.UncertainArray` and how
+The following example illustrates how to create an :class:`~GTC.uncertain_array.UncertainArray` and how
 to use **GTC** functions for calculation.
 
 Import the necessary **GTC** functions and modules
@@ -26,7 +26,7 @@ Next, define the uncertain arrays
    >>> currents = la.uarray([ureal(0.023, 0.003), ureal(0.019, 0.006), ureal(0.020, 0.004)])
    >>> phases = la.uarray([ureal(1.0442, 2e-4), ureal(1.0438, 5e-4), ureal(1.0441, 3e-4)])
 
-We can use the :func:`~.core.cos` function to calculate the AC resistances
+We can use the :func:`~GTC.core.cos` function to calculate the AC resistances
 
 .. code-block:: pycon
 
@@ -36,7 +36,7 @@ We can use the :func:`~.core.cos` function to calculate the AC resistances
            ureal(132.69660967977737,41.90488273081293,inf),
            ureal(125.3181626494936,25.06618583901181,inf)])
 
-Now, to calculate the average AC resistance we could use :func:`.type_a.mean`, which evaluates the mean of the uncertain number values 
+Now, to calculate the average AC resistance we could use :func:`GTC.type_a.mean`, which evaluates the mean of the uncertain number values 
 
 .. code-block:: pycon
 
@@ -45,7 +45,7 @@ Now, to calculate the average AC resistance we could use :func:`.type_a.mean`, w
 
 However, that is a real number, not an uncertain number. We have discarded all information about the uncertainty of each resistance!
 
-A better calculation in this case uses :func:`.function.mean`, which will propagate uncertainties 
+A better calculation in this case uses :func:`GTC.function.mean`, which will propagate uncertainties 
 
 .. code-block:: pycon
 
@@ -68,9 +68,9 @@ This obtains an uncertain number with a standard uncertainty of 16.9391558467518
            >>> type_a.standard_uncertainty(resistances)
            7.356613978879885
 
-    The standard uncertainty evaluated here by :func:`.type_a.standard_uncertainty`
+    The standard uncertainty evaluated here by :func:`GTC.type_a.standard_uncertainty`
     is a sample statistic calculated from the values alone. On the other hand,
-    the standard uncertainty obtained by :func:`.function.mean` is evaluated by propagating 
+    the standard uncertainty obtained by :func:`GTC.function.mean` is evaluated by propagating 
     the input uncertainties through the calculation of the mean value. There is no reason to expect 
     these two different calculations to yield the same result.    
 
@@ -95,7 +95,7 @@ Suppose that we have the following :class:`list` of data
    ...         [ureal(4, 4), ureal(5, 5), ureal(6, 6)],
    ...         [ureal(7, 7), ureal(8, 8), ureal(9, 9)]]
 
-We can create an :class:`.UncertainArray` from this :class:`list`
+We can create an :class:`~GTC.uncertain_array.UncertainArray` from this :class:`list`
 
 .. code-block:: pycon
 
@@ -210,7 +210,7 @@ built-in data types (e.g., :class:`int`, :class:`float` or
    ...  (800., ureal(0.442, 9e-3, 9), ureal(4e-4, 3e-4, 9), ureal(1.421, 2e-3, 9), ureal(3e-5, 1e-5, 9))
    ... ]
 
-Next, we create a *named* :class:`.UncertainArray` from ``data`` and calculate the
+Next, we create a *named* :class:`~GTC.uncertain_array.UncertainArray` from ``data`` and calculate the
 relative spectral response by using the *names* that were specified
 
 .. code-block:: pycon
@@ -287,7 +287,7 @@ Python 3.5 (:pep:`465`), we can determine :math:`C`
            ureal(-7.689999999999999,2.9414535522424963,inf),
            ureal(2.8800000000000003,5.719851484085929,inf)])
 
-Alternatively, we can use :func:`~linear_algebra.matmul` from the :mod:`linear_algebra` module
+Alternatively, we can use :func:`~GTC.linear_algebra.matmul` from the :mod:`~GTC.linear_algebra` module
 
 .. code-block:: pycon
 

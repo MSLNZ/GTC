@@ -1,7 +1,7 @@
 """
 Classes
 -------
-    * :class:`.UncertainArray`
+    * :class:`~GTC.uncertain_array.UncertainArray`
 
 Arithmetic operations
 ---------------------
@@ -109,7 +109,7 @@ def uarray(array, label=None, names=None):
        Requires numpy :math:`\\geq` v1.13.0 to be installed.
 
     :param array: An array-like object containing :class:`int`, :class:`float`, :class:`complex`
-                  :class:`~lib.UncertainReal` or :class:`~lib.UncertainComplex` elements.
+                  :class:`~GTC.lib.UncertainReal` or :class:`~GTC.lib.UncertainComplex` elements.
     :param label: A label to assign to the `array`. This `label` does not
                   change labels previously assigned to array elements.
     :type label: str
@@ -258,10 +258,10 @@ def solve_lu(a,b):
 
     .. versionadded:: 1.1
 
-    :arg a: 2D :class:`~uncertain_array.UncertainArray`
-    :arg b: :class:`~uncertain_array.UncertainArray`
+    :arg a: 2D :class:`~GTC.uncertain_array.UncertainArray`
+    :arg b: :class:`~GTC.uncertain_array.UncertainArray`
 
-    :rtype: :class:`~uncertain_array.UncertainArray`
+    :rtype: :class:`~GTC.uncertain_array.UncertainArray`
 
     The LU decomposition algorithm is used to implement this function.
 
@@ -285,10 +285,10 @@ def solve_svd(a,b):
 
     .. versionadded:: 2.0
 
-    :arg a: 2D :class:`~uncertain_array.UncertainArray`
-    :arg b: :class:`~uncertain_array.UncertainArray`
+    :arg a: 2D :class:`~GTC.uncertain_array.UncertainArray`
+    :arg b: :class:`~GTC.uncertain_array.UncertainArray`
 
-    :rtype: :class:`~uncertain_array.UncertainArray`
+    :rtype: :class:`~GTC.uncertain_array.UncertainArray`
 
     The singular value decomposition algorithm is used to implement this function.
 

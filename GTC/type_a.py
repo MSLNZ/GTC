@@ -47,14 +47,14 @@ Merging uncertain components
  
 .. note::
 
-    Most functions in :mod:`type_a` treat data as pure numbers. 
+    Most functions in :mod:`~GTC.type_a` treat data as pure numbers. 
     Sequences of uncertain numbers can be passed to these 
     functions, but only the uncertain-number values are used.
     
-    Some functions in the :mod:`type_b` module have the same names as those in :mod:`type_a`. 
+    Some functions in the :mod:`~GTC.type_b` module have the same names as those in :mod:`~GTC.type_a`. 
     These functions take uncertain-number arguments and propagate uncertainty through 
     the same regression formulae. So, the values obtained will be the same 
-    as when using a :mod:`type_a` function with the same name.
+    as when using a :mod:`~GTC.type_a` function with the same name.
     However, the uncertainties will be different and have a different interpretation.
 
     :func:`merge` is provided to allow the results of type-A 
@@ -1076,11 +1076,11 @@ def estimate_digitized(seq,delta,label=None,truncate=False):
     Return an uncertain number for the mean of digitized data in ``seq``
 
     :arg seq: data
-    :type seq: float, :class:`~lib.UncertainReal` or :class:`~lib.UncertainComplex`
+    :type seq: float, :class:`~GTC.lib.UncertainReal` or :class:`~GTC.lib.UncertainComplex`
     :arg float delta: digitization step size 
     :arg str label: label for the returned uncertain number 
     :arg bool truncate: ``True`` when data were truncated rather than rounded
-    :rtype: :class:`~lib.UncertainReal` or :class:`~lib.UncertainComplex`
+    :rtype: :class:`~GTC.lib.UncertainReal` or :class:`~GTC.lib.UncertainComplex`
 
     A sequence of data rounded or truncated to a fixed precision  
     can conceal or obscure small amounts of variability.  
@@ -1166,14 +1166,14 @@ def estimate(seq,label=None):
     :arg seq: a sequence of data
     :arg str label: a label for the returned uncertain number
     
-    :rtype:   :class:`~lib.UncertainReal` or :class:`~lib.UncertainComplex`
+    :rtype:   :class:`~GTC.lib.UncertainReal` or :class:`~GTC.lib.UncertainComplex`
                 
     The elements of ``seq`` may be real numbers, complex numbers. 
     If uncertain real or uncertain complex numbers are supplied in ``seq``
     only the values will be used.
     
-    The function returns an :class:`~lib.UncertainReal` when 
-    the mean of the data is real, and an :class:`~lib.UncertainComplex` 
+    The function returns an :class:`~GTC.lib.UncertainReal` when 
+    the mean of the data is real, and an :class:`~GTC.lib.UncertainComplex` 
     when the mean of the data is complex.
 
     **Examples**::
@@ -1259,7 +1259,7 @@ def standard_deviation(seq,mu=None):
     :arg seq: sequence of data
     :arg mu: the arithmetic mean of ``seq``
 
-    If ``mu`` is ``None`` the mean will be evaluated by :func:`~type_a.mean`.
+    If ``mu`` is ``None`` the mean will be evaluated by :func:`~GTC.type_a.mean`.
 
     If ``seq`` contains real or uncertain real numbers, 
     the sample standard deviation is returned.
@@ -1269,7 +1269,7 @@ def standard_deviation(seq,mu=None):
     imaginary components is evaluated, as well as
     the correlation coefficient between the components.
     The results are returned in a pair of objects: a
-    :obj:`~named_tuples.StandardDeviation` namedtuple 
+    :obj:`~GTC.named_tuples.StandardDeviation` namedtuple 
     and a correlation coefficient. 
 
     If ``seq`` contains uncertain numbers, only the values are used. 
@@ -1345,9 +1345,9 @@ def standard_uncertainty(seq,mu=None):
     :arg seq: sequence of data
     :arg mu: the arithmetic mean of ``seq``
     
-    :rtype: float or :obj:`~named_tuples.StandardUncertainty`
+    :rtype: float or :obj:`~GTC.named_tuples.StandardUncertainty`
     
-    If ``mu`` is ``None`` the mean will be evaluated by :func:`~type_a.mean`.
+    If ``mu`` is ``None`` the mean will be evaluated by :func:`~GTC.type_a.mean`.
 
     If ``seq`` contains real or uncertain real numbers,
     the standard uncertainty of the sample mean 
@@ -1357,7 +1357,7 @@ def standard_uncertainty(seq,mu=None):
     numbers, the standard uncertainties of the real and
     imaginary components are evaluated, as well as the
     sample correlation coefficient are returned in a
-    :obj:`~named_tuples.StandardUncertainty` namedtuple
+    :obj:`~GTC.named_tuples.StandardUncertainty` namedtuple
 
     If ``seq`` contains uncertain numbers, only the values are used. 
 
@@ -1417,13 +1417,13 @@ def variance_covariance_complex(seq,mu=None):
 
     :returns: a 4-element sequence
 
-    If ``mu`` is ``None`` the mean will be evaluated by :func:`~type_a.mean`.
+    If ``mu`` is ``None`` the mean will be evaluated by :func:`~GTC.type_a.mean`.
 
     ``seq`` may contain numbers or uncertain numbers.
     Only the values of uncertain numbers are used in calculations. 
     
     Variance-covariance matrix elements are returned  
-    in a :obj:`~named_tuples.VarianceCovariance` namedtuple; 
+    in a :obj:`~GTC.named_tuples.VarianceCovariance` namedtuple; 
     they can be accessed using the 
     attributes ``.rr``, ``.ri``, ``,ir`` and ``.ii``.
         
@@ -1481,7 +1481,7 @@ def multi_estimate_real(seq_of_seq,labels=None):
     :arg seq_of_seq: a sequence of data sequences  
     :arg labels: a sequence of labels 
     
-    :rtype: seq of :class:`~lib.UncertainReal`
+    :rtype: seq of :class:`~GTC.lib.UncertainReal`
 
     Sequences in ``seq_of_seq`` must all be the same length.
     Each sequence contains a sample of data. 
@@ -1593,7 +1593,7 @@ def multi_estimate_complex(seq_of_seq,labels=None):
     :arg seq_of_seq: a sequence of data sequences 
     :arg labels: a sequence of labels
     
-    :rtype: a sequence of :class:`~lib.UncertainComplex`
+    :rtype: a sequence of :class:`~GTC.lib.UncertainComplex`
         
     Sequences in ``seq_of_seq`` must all be the same length.
     Each sequence contains a sample of data. 

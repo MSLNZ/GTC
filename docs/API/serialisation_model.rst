@@ -136,7 +136,7 @@ Some of the ``LeafNode`` attributes are optional:
 
     * ``label`` can be used to help people identify influence quantities.
     * ``complex`` when the node is one component of an uncertain complex number, this attribute holds the identifiers of both components.
-    * ``correlation`` is used when correlation coefficients have been assigned (e.g., using :func:`~core.set_correlation`)
+    * ``correlation`` is used when correlation coefficients have been assigned (e.g., using :func:`~GTC.core.set_correlation`)
     * ``ensemble`` is used when the elementary uncertain number is part of an ensemble
 
 There is also an ``IntermediateNode`` class that holds similar information to ``LeafNode``. 
@@ -222,11 +222,11 @@ The second step creates uncertain number objects for each of the tagged objects 
  
 .. [#UREAL]
 
-    The function :func:`~core.ureal` takes values of :math:`x_i`, :math:`u(x_i)`, and :math:`\nu_i` and creates an elementary uncertain real number representing :math:`X_i`.
+    The function :func:`~GTC.core.ureal` takes values of :math:`x_i`, :math:`u(x_i)`, and :math:`\nu_i` and creates an elementary uncertain real number representing :math:`X_i`.
 
 .. [#Nodes]
 
-     The function :func:`~core.result` must be used to create a node for an intermediate uncertain number.
+     The function :func:`~GTC.core.result` must be used to create a node for an intermediate uncertain number.
      
 .. [#IDS]
 
