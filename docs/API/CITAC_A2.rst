@@ -106,5 +106,5 @@ The full uncertainty budget is ::
 
 .. [#] On-line: http://www.citac.cc/QUAM2012_P1.pdf
 .. [#] If the balance indications for the tare and gross weighings were known they could have been used to define the values of these uncertain numbers, however the Guide does not provide this raw data. Instead, the zero value used here represents an estimate of the linearity *error*.  
-.. [#] Functions from the :mod:`type_b` module are used here to scale the uncertainty parameters, as described in the CITAC Guide
+.. [#] Functions from the :mod:`~GTC.type_b` module are used here to scale the uncertainty parameters, as described in the CITAC Guide
 .. [#] The numbers differ slightly because numbers in the the CITAC Guide calculations have been rounded

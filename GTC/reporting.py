@@ -2,7 +2,7 @@
 This module provides functions to facilitate reporting information
 about uncertainty calculations.
 
-The abbreviation ``rp`` is defined as an alias for :mod:`reporting`,
+The abbreviation ``rp`` is defined as an alias for :mod:`~GTC.reporting`,
 to resolve the names of objects defined in this module.
 
 Reporting functions
@@ -306,15 +306,15 @@ def sensitivity(
 ) -> float | JacobianMatrix | UncertainArray:
     """Return the first partial derivative of ``y`` with respect to ``x``
 
-    :arg y: :class:`~lib.UncertainReal` or :class:`~lib.UncertainComplex` or :class:`.UncertainArray` 
-    :arg x: :class:`~lib.UncertainReal` or :class:`~lib.UncertainComplex` or :class:`.UncertainArray` 
+    :arg y: :class:`~GTC.lib.UncertainReal` or :class:`~GTC.lib.UncertainComplex` or :class:`~GTC.uncertain_array.UncertainArray` 
+    :arg x: :class:`~GTC.lib.UncertainReal` or :class:`~GTC.lib.UncertainComplex` or :class:`~GTC.uncertain_array.UncertainArray` 
     
     If ``x`` and ``y`` are uncertain real numbers, return a float. 
 
     If ``y`` or ``x`` is an uncertain complex number, return 
     a 4-element sequence of float, representing the Jacobian matrix.
 
-    When ``x`` and ``y`` are arrays, an :class:`.UncertainArray` 
+    When ``x`` and ``y`` are arrays, an :class:`~GTC.uncertain_array.UncertainArray` 
     is returned containing the results of applying this function 
     to the array elements.
 
@@ -411,8 +411,8 @@ def u_component(
 ) -> float | ComponentOfUncertainty | UncertainArray:
     """Return the component of uncertainty in ``y`` due to ``x``
     
-    :arg y: :class:`~lib.UncertainReal` or :class:`~lib.UncertainComplex` or :class:`.UncertainArray` 
-    :arg x: :class:`~lib.UncertainReal` or :class:`~lib.UncertainComplex` or :class:`.UncertainArray` 
+    :arg y: :class:`~GTC.lib.UncertainReal` or :class:`~GTC.lib.UncertainComplex` or :class:`~GTC.uncertain_array.UncertainArray` 
+    :arg x: :class:`~GTC.lib.UncertainReal` or :class:`~GTC.lib.UncertainComplex` or :class:`~GTC.uncertain_array.UncertainArray` 
     
     If ``x`` and ``y`` are uncertain real numbers, return a float. 
 
@@ -420,7 +420,7 @@ def u_component(
     a 4-element sequence of float, containing the
     components of uncertainty.
 
-    When ``x`` and ``y`` are arrays, an :class:`uncertain_array.UncertainArray` 
+    When ``x`` and ``y`` are arrays, an :class:`~GTC.uncertain_array.UncertainArray` 
     is returned containing the results of applying this function 
     to the array elements.
 
@@ -537,7 +537,7 @@ def components(
     :param max_number: return no more than ``max_number`` components
     :param intermediate: report all intermediate components
 
-    :returns: A sequence of :obj:`~named_tuples.Component` namedtuples is
+    :returns: A sequence of :obj:`~GTC.named_tuples.Component` namedtuples is
         returned, each with the attributes ``uid`` and ``u`` for a
         component of uncertainty (see :func:`u_component`). The sequence is
         sorted in descending order of magnitude for ``u``.
@@ -769,12 +769,12 @@ def budget(
     :param max_number: to return no more than `max_number` components
     :param intermediate: to report all intermediate components
 
-    :returns: A sequence of :obj:`~named_tuples.Influence` namedtuples.
+    :returns: A sequence of :obj:`~GTC.named_tuples.Influence` namedtuples.
 
-    Each :obj:`~named_tuples.Influence` has three attributes: ``label``, ``u``, ``uid``.
+    Each :obj:`~GTC.named_tuples.Influence` has three attributes: ``label``, ``u``, ``uid``.
     
         * ``label`` is the label assigned to the uncertain number.
-        * ``u`` is the value of the component of uncertainty (see :func:`~core.component`);
+        * ``u`` is the value of the component of uncertainty (see :func:`~GTC.core.component`);
         * ``uid`` is the unique identifier for the uncertain number. 
 
     The keyword argument ``influences`` can be used to report 

@@ -8,6 +8,6 @@ Reporting
 
 
 
-.. automodule:: reporting
+.. automodule:: GTC.reporting
 	:members:
 	:inherited-members:

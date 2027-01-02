@@ -254,12 +254,12 @@ def apply_format(
     .. versionadded:: 1.4.0
 
     :param un: An uncertain number.
-    :type un: :class:`~.lib.UncertainReal` or :class:`~.lib.UncertainComplex`
+    :type un: :class:`~GTC.lib.UncertainReal` or :class:`~GTC.lib.UncertainComplex`
 
     :param fmt: The format to apply to `un`.
     :type fmt: :class:`Format`
 
-    :rtype: :obj:`~named_tuples.FormattedUncertainReal` or :obj:`~named_tuples.FormattedUncertainComplex`
+    :rtype: :obj:`~GTC.named_tuples.FormattedUncertainReal` or :obj:`~GTC.named_tuples.FormattedUncertainComplex`
 
     .. note::
 
@@ -337,12 +337,12 @@ def create_format(
     .. versionadded:: 1.4.0
 
     :param obj: An object to use to create the format specification. If an
-        :class:`~.lib.UncertainReal` or an :class:`~.lib.UncertainComplex`,
+        :class:`~GTC.lib.UncertainReal` or an :class:`~GTC.lib.UncertainComplex`,
         then the uncertainty component is used when creating the format.
         Otherwise, this function assumes that the uncertainty component was
         passed in as `obj`.
-    :type obj: :class:`float`, :class:`complex`, :class:`~.lib.UncertainReal`,
-        :class:`~.lib.UncertainComplex` or :class:`~.named_tuples.StandardUncertainty`
+    :type obj: :class:`float`, :class:`complex`, :class:`~GTC.lib.UncertainReal`,
+        :class:`~GTC.lib.UncertainComplex` or :class:`~GTC.named_tuples.StandardUncertainty`
 
     :param digits: The number of significant digits in the uncertainty
         component to retain. Default is 2.
@@ -469,8 +469,8 @@ def to_string(
 
     :param obj: A numeric object.
     :type obj: :class:`int`, :class:`float`, :class:`complex`,
-        :class:`~.lib.UncertainReal`, :class:`~.lib.UncertainComplex`
-        or :class:`~.named_tuples.StandardUncertainty`
+        :class:`~GTC.lib.UncertainReal`, :class:`~GTC.lib.UncertainComplex`
+        or :class:`~GTC.named_tuples.StandardUncertainty`
 
     :param fmt: The format to use to convert `obj` to a string.
         See :func:`create_format` for more details.

@@ -3,5 +3,5 @@
 The persistence module
 ======================
 
-.. automodule:: persistence
+.. automodule:: GTC.persistence
 	:members:

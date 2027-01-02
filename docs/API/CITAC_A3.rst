@@ -188,5 +188,5 @@ The combined uncertainty is now about twice as large (in mol/L).
 
 .. [#] On-line: http://www.citac.cc/QUAM2012_P1.pdf
 .. [#] If the balance indications for the tare weighing and gross weighing were known they could have been used to define the values of these uncertain numbers, however the CITAC Guide does not provide this raw data. Instead, the zero value used here represents the linearity *error*.  
-.. [#] Functions from the :mod:`type_b` module are used here to scale the uncertainty parameters, as described in the CITAC Guide
+.. [#] Functions from the :mod:`~GTC.type_b` module are used here to scale the uncertainty parameters, as described in the CITAC Guide
 .. [#] The CITAC Guide does not provide different raw titration results for this case. However, the numerical values of ``V_T1`` and ``V_T2`` will not be the same, because there are now two different parts to the experiment.

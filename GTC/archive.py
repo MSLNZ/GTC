@@ -408,7 +408,7 @@ class Archive:
         
         **Example**
         
-        Continuing the example in :meth:`~.Archive.add`, but in a different 
+        Continuing the example in :meth:`~GTC.persistence.Archive.add`, but in a different 
         Python session, ``f`` is now a file stream opened in 'rt' mode:
 
         .. invisible-code-block: pycon

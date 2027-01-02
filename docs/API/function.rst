@@ -3,6 +3,6 @@
 function module
 ===============
 
-.. automodule:: function
+.. automodule:: GTC.function
 	:members:
 	:inherited-members:

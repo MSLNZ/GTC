@@ -68,15 +68,15 @@ Calculating the expanded uncertainty
 
 The expanded uncertainties for ``R``, ``X`` and ``Z`` are not evaluated in the GUM, because the Welch-Satterthwaite equation for the effective degrees of freedom is invalid when input estimates are correlated. We created ``V``, ``I`` and ``phi`` with infinite degrees of freedom, the default).
 
-However, an alternative calculation is applicable in this case [#Willink2007]_. There are two different ways to carry out the calculation in ``GTC``. One uses :func:`type_a.multi_estimate_real`, the other uses :func:`~core.multiple_ureal`.
+However, an alternative calculation is applicable in this case [#Willink2007]_. There are two different ways to carry out the calculation in ``GTC``. One uses :func:`~GTC.type_a.multi_estimate_real`, the other uses :func:`~GTC.core.multiple_ureal`.
 
-:func:`~core.multiple_ureal` creates several elementary uncertain real numbers that are associated with each other (called an *ensemble* in ``GTC``). The documentation shows this applied to the GUM H2 example.
+:func:`~GTC.core.multiple_ureal` creates several elementary uncertain real numbers that are associated with each other (called an *ensemble* in ``GTC``). The documentation shows this applied to the GUM H2 example.
 
-:func:`type_a.multi_estimate_real`, performs a type-A analysis on raw data (three sets of five readings) and returns an *ensemble* of elementary uncertain real numbers. The documentation shows this applied to the GUM H2 example.
+:func:`~GTC.type_a.multi_estimate_real`, performs a type-A analysis on raw data (three sets of five readings) and returns an *ensemble* of elementary uncertain real numbers. The documentation shows this applied to the GUM H2 example.
 
 .. note::
 
-    The impedance calculation can also be treated as a complex-valued problem, so there are other functions that can do data processing of uncertain complex numbers. The documentation for :func:`type_a.multi_estimate_complex` and :func:`~core.multiple_ucomplex` both use GUM H2 as an example.
+    The impedance calculation can also be treated as a complex-valued problem, so there are other functions that can do data processing of uncertain complex numbers. The documentation for :func:`~GTC.type_a.multi_estimate_complex` and :func:`~GTC.core.multiple_ucomplex` both use GUM H2 as an example.
 
 .. [#GUM]
 

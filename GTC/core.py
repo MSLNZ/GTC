@@ -186,26 +186,26 @@ def component(y,x):
     in ``y`` due to ``x``.
 
     :arg y: an uncertain number
-    :type y: :class:`~lib.UncertainReal` or :class:`~lib.UncertainComplex`
+    :type y: :class:`~GTC.lib.UncertainReal` or :class:`~GTC.lib.UncertainComplex`
 
     :arg x: an uncertain number
-    :type x: :class:`~lib.UncertainReal` or :class:`~lib.UncertainComplex`
+    :type x: :class:`~GTC.lib.UncertainReal` or :class:`~GTC.lib.UncertainComplex`
 
     :rtype: float
     
     If ``x`` and ``y`` are uncertain real, the function calls 
-    :func:`reporting.u_component` and returns the magnitude 
+    :func:`~GTC.reporting.u_component` and returns the magnitude 
     of the result. 
     
     If either ``x`` or ``y`` is uncertain complex,
     the returned value represents the magnitude 
     of the component of uncertainty matrix (this is 
-    obtained by applying :func:`reporting.u_bar`    
-    to the result obtained from :func:`reporting.u_component`).
+    obtained by applying :func:`~GTC.reporting.u_bar`    
+    to the result obtained from :func:`~GTC.reporting.u_component`).
 
     If either ``x`` or ``y`` is a number, zero is returned.
     
-    ``component`` can also e used in conjunction with :func:`~core.result` 
+    ``component`` can also e used in conjunction with :func:`~GTC.core.result` 
     to evaluate a component of uncertainty with respect to an 
     intermediate uncertain number. 
     
@@ -275,7 +275,7 @@ def ureal(x,u,df=inf,label=None,independent=True):
     :arg independent: not correlated with other UNs
     :type independent: bool
     
-    :rtype: :class:`~lib.UncertainReal`
+    :rtype: :class:`~GTC.lib.UncertainReal`
     
     **Example**::
     
@@ -318,7 +318,7 @@ def multiple_ureal(x_seq,u_seq,df,label_seq=None):
     :arg df: the degrees-of-freedom 
     :arg label_seq: a sequence of labels
     
-    :rtype: a sequence of :class:`~lib.UncertainReal`
+    :rtype: a sequence of :class:`~GTC.lib.UncertainReal`
 
     Defines an set of uncertain real numbers with 
     the same number of degrees-of-freedom.
@@ -389,7 +389,7 @@ def constant(x,label=None):
     :arg x: a number
     :type x: float or complex
 
-    :rtype: :class:`~lib.UncertainReal` or :class:`~lib.UncertainComplex`
+    :rtype: :class:`~GTC.lib.UncertainReal` or :class:`~GTC.lib.UncertainComplex`
 
     If ``x`` is complex, return an uncertain complex number.
     
@@ -416,11 +416,11 @@ def result(un,label=None):
     """
     Create an uncertain number to represent an intermediate result
 
-    :arg un: :class:`~lib.UncertainReal` or :class:`~lib.UncertainComplex` or :class:`.UncertainArray`
+    :arg un: :class:`~GTC.lib.UncertainReal` or :class:`~GTC.lib.UncertainComplex` or :class:`~GTC.uncertain_array.UncertainArray`
     :arg label: str or a sequence of str
-    :rtype: :class:`~lib.UncertainReal` or :class:`~lib.UncertainComplex` or :class:`.UncertainArray`
+    :rtype: :class:`~GTC.lib.UncertainReal` or :class:`~GTC.lib.UncertainComplex` or :class:`~GTC.uncertain_array.UncertainArray`
         
-    When ``un`` is an array, an :class:`.UncertainArray` is returned  
+    When ``un`` is an array, an :class:`~GTC.uncertain_array.UncertainArray` is returned  
     containing the intermediate uncertain number objects.
 
     The component of uncertainty, or the sensitivity, of an uncertain number 
@@ -436,9 +436,9 @@ def result(un,label=None):
     .. note::
     
         Applying this function to an elementary uncertain number does not create 
-        an intermediate intermediate result. If a label is already assigned to the 
+        an intermediate result. If a label is already assigned to the 
         elementary uncertain number, it will not be changed and a warning 
-        will be raised, otherwise :func:`~core.result` will assign a label.
+        will be raised, otherwise :func:`~GTC.core.result` will assign a label.
     
     **Example**::
 
@@ -485,7 +485,7 @@ def ucomplex(z,u,df=inf,label=None,independent=True):
 
     :type label: str 
     
-    :rtype: :class:`~lib.UncertainComplex`
+    :rtype: :class:`~GTC.lib.UncertainComplex`
     :raises: :exc:`ValueError` if ``df`` or ``u`` have illegal values.
 
     ``u`` can be a float, a 2-element or 4-element sequence.
@@ -594,9 +594,9 @@ def multiple_ucomplex(x_seq,u_seq,df,label_seq=None):
     :arg df: the degrees-of-freedom
     :arg label_seq: a sequence of labels for the uncertain numbers
 
-    :rtype: a sequence of :class:`~lib.UncertainComplex`
+    :rtype: a sequence of :class:`~GTC.lib.UncertainComplex`
     
-    This function defines an set of uncertain complex
+    This function defines a set of uncertain complex
     numbers with the same number of degrees-of-freedom.
     
     Correlation between any pairs of these uncertain  
@@ -672,12 +672,12 @@ def set_correlation(r,arg1,arg2=None):
     
     If the arguments have finite degrees of 
     freedom, they must be declared together using either 
-    :func:`~core.multiple_ureal` or :func:`~multiple_ucomplex`.
+    :func:`multiple_ureal` or :func:`multiple_ucomplex`.
     
     If the uncertain number arguments have infinite degrees of 
     freedom they can, alternatively, be declared by setting the 
     argument `independent=False` when calling 
-    :func:`~ureal` or :func:`~ucomplex`.
+    :func:`ureal` or :func:`ucomplex`.
         
     A :exc:`ValueError` is raised when illegal arguments are used
 
@@ -740,7 +740,7 @@ def get_correlation(arg1,arg2=None):
     a real number. 
     
     When one, or both, arguments are uncertain complex numbers,
-    a :obj:`~named_tuples.CorrelationMatrix` is returned, 
+    a :obj:`~GTC.named_tuples.CorrelationMatrix` is returned, 
     representing a 2-by-2 matrix of correlation coefficients.
     
     """
@@ -770,7 +770,7 @@ def get_covariance(arg1,arg2=None):
     as a real number. 
     
     When one, or both, arguments are uncertain complex numbers,
-    a :class:`~named_tuples.CovarianceMatrix` is returned, 
+    a :class:`~GTC.named_tuples.CovarianceMatrix` is returned, 
     representing a 2-by-2 variance-covariance matrix.
     
     """
@@ -1058,9 +1058,9 @@ def atan2(y,x):
     Two-argument uncertain number arctangent function    
 
     :arg x: abscissa
-    :type x: :class:`~lib.UncertainReal`
+    :type x: :class:`~GTC.lib.UncertainReal`
     :arg y: ordinate
-    :type y: :class:`~lib.UncertainReal`
+    :type y: :class:`~GTC.lib.UncertainReal`
     
     .. note::   this function is not defined for uncertain complex numbers
                 (use :func:`phase`)
@@ -1237,10 +1237,10 @@ def magnitude(x):
 def phase(z):
     """
     :arg z: an uncertain complex number    
-    :type z: :class:`~lib.UncertainComplex`
+    :type z: :class:`~GTC.lib.UncertainComplex`
 
     :returns:   the phase in radians
-    :rtype:     :class:`~lib.UncertainReal`
+    :rtype:     :class:`~GTC.lib.UncertainReal`
     
     """
     try:
@@ -1279,7 +1279,7 @@ def fmod(x,y):
     """
     Return ``x`` modulo ``y``
 
-    :arg x: an :class:`~lib.UncertainReal` or a number
+    :arg x: an :class:`~GTC.lib.UncertainReal` or a number
     :arg y: a number (int or float)
 
     .. note::

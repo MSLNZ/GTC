@@ -2,16 +2,16 @@
 Least-squares regression
 ------------------------
 
-:func:`~type_b.line_fit` implements an ordinary least-squares 
+:func:`~GTC.type_b.line_fit` implements an ordinary least-squares 
 straight-line regression calculation that accepts uncertain 
 real numbers for the independent and dependent variables.
 
-:func:`~type_b.line_fit_wls` implements a weighted least-squares 
+:func:`~GTC.type_b.line_fit_wls` implements a weighted least-squares 
 straight-line regression calculation. It accepts uncertain 
 real numbers for the independent and dependent variables.
 It is also possible to specify weights for the regression.
 
-:func:`~type_b.line_fit_wtls` implements a total least-squares 
+:func:`~GTC.type_b.line_fit_wtls` implements a total least-squares 
 algorithm for a straight-line fitting that can perform a 
 weighted least-squares regression when both `y` and `x` data  
 are uncertain real numbers, it also handles correlation 
@@ -259,7 +259,7 @@ Type-B Ordinary Least-Squares Straight-Line:
         
         .. note::
             When ``x_label`` is defined, the uncertain number returned will be 
-            declared an intermediate result (using :func:`~.result`)
+            declared an intermediate result (using :func:`~GTC.core.result`)
         
         """
         a, b = self._a_b
@@ -288,7 +288,7 @@ Type-B Ordinary Least-Squares Straight-Line:
         
         .. note::
             When ``y_label`` is defined, the uncertain number returned will be 
-            declared an intermediate result (using :func:`~.result`)
+            declared an intermediate result (using :func:`~GTC.core.result`)
         
         """
         a, b = self._a_b   
@@ -347,7 +347,7 @@ def line_fit(x,y):
     :arg x:     sequence of independent variable data 
     :arg y:     sequence of dependent variable data
 
-    :rtype:     a :class:`~type_b.LineFitOLS`
+    :rtype:     a :class:`~GTC.type_b.LineFitOLS`
     
     ``y`` must be a sequence of uncertain real numbers.
 
@@ -359,12 +359,12 @@ def line_fit(x,y):
         by propagation *through* the regression
         formulae. This does **not** take residuals into account.
         
-        The function :func:`type_a.line_fit` performs a regression 
+        The function :func:`GTC.type_a.line_fit` performs a regression 
         analysis that evaluates uncertainty in 
         the parameter estimates using the residuals.
         
         If appropriate, the results from both type-A and type-B 
-        analyses can be merged (see :func:`type_a.merge`).
+        analyses can be merged (see :func:`GTC.type_a.merge`).
         
     **Example**::
 
@@ -429,7 +429,7 @@ def line_fit_wls(x,y,u_y=None):
     :arg y:     sequence of dependent variable data
     :arg u_y:   sequence of uncertainties in ``y``
 
-    :rtype:    :class:`~type_b.LineFitWLS` 
+    :rtype:    :class:`~GTC.type_b.LineFitWLS` 
     
     ``y`` must be a sequence of uncertain real numbers.
 
@@ -445,12 +445,12 @@ def line_fit_wls(x,y,u_y=None):
         by propagation of uncertainty *through* the regression
         formulae. This does **not** take account of the residuals.
         
-        The function :func:`type_a.line_fit_wls` can be used to 
+        The function :func:`GTC.type_a.line_fit_wls` can be used to 
         carry out a regression analysis that obtains uncertainty in 
         the parameter estimates due to the residuals.
         
         If necessary, the results of both type-A and type-B 
-        analyses can be merged (see :func:`type_a.merge`).
+        analyses can be merged (see :func:`GTC.type_a.merge`).
         
     **Example**::
 
@@ -897,7 +897,7 @@ def line_fit_wtls(x,y,u_x=None,u_y=None,a_b=None,r_xy=None):
     :arg a_b: a pair of initial estimates for the intercept and slope
     :arg r_xy: correlation between x-y pairs [default: 0]
 
-    Returns a :class:`~type_b.LineFitWTLS` object
+    Returns a :class:`~GTC.type_b.LineFitWTLS` object
 
     The elements of ``x`` and ``y`` must be uncertain numbers
     with non-zero uncertainties. If specified, the optional arguments 

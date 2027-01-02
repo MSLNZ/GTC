@@ -79,7 +79,7 @@ where :math:`B_1` and :math:`B_0` are the slope and intercept, respectively, of 
 
 Three repeat observations are made for each of five calibration standards and the parameters of the calibration line are estimated by ordinary least-squares regression.
 
-The ``GTC`` calculation uses the :func:`~type_a.line_fit` function ::
+The ``GTC`` calculation uses the :func:`~GTC.type_a.line_fit` function ::
  
     >>> x_data = [0.1, 0.1, 0.1, 0.3, 0.3, 0.3, 0.5, 0.5, 0.5, 0.7, 0.7, 0.7, 0.9, 0.9, 0.9]
     >>> y_data = [0.028, 0.029, 0.029, 0.084, 0.083, 0.081, 0.135, 
@@ -102,7 +102,7 @@ There is correlation between these uncertain numbers (the estimates are correlat
     
 The object ``fit`` contains information about the regression that can be used to make predictions about cadmium concentration from subsequent observations of absorbance. In this case, two further values of absorbance are used to estimate the concentration :math:`c_0`. 
 
-Using the function :meth:`~type_a.LineFitOLS.x_from_y` we write (the label 'absorbance' will be attached to the mean of the observations and identify this influence in the uncertainty budget below) ::
+Using the function :meth:`~GTC.type_a.LineFitOLS.x_from_y` we write (the label 'absorbance' will be attached to the mean of the observations and identify this influence in the uncertainty budget below) ::
 
     >>> c_0 = fit.x_from_y( [0.0712,0.0716], x_label='absorbance',y_label='noise' )
     >>> print( "absorbance: {}".format(c_0) )
